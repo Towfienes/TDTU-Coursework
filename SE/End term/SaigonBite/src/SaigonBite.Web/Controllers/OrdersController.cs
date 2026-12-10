@@ -216,9 +216,10 @@ public class OrdersController : Controller
             return View(await BuildCheckoutAsync(form, cart, cancellationToken));
         }
 
+        var returnUrl = Url.ActionLink("VnPayReturn", "Payments");
         var result = await _orders.PlaceAsync(
             customerId, customerType, cart.HubId.Value, cart.Lines, form.DistanceKm, form.VoucherCode,
-            form.Method.Value, form.HotelName, form.RoomNumber, form.Notes, cancellationToken);
+            form.Method.Value, form.HotelName, form.RoomNumber, form.Notes, cancellationToken, returnUrl);
 
         if (!result.Placed)
         {
@@ -391,8 +392,9 @@ public class OrdersController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Pay(int id, PaymentMethod method, CancellationToken cancellationToken)
     {
+        var returnUrl = Url.ActionLink("VnPayReturn", "Payments");
         var outcome = await _orders.PayAsync(
-            id, User.GetUserId() ?? 0, User.GetCustomerType() ?? CustomerType.Local, method, cancellationToken);
+            id, User.GetUserId() ?? 0, User.GetCustomerType() ?? CustomerType.Local, method, cancellationToken, returnUrl);
 
         if (outcome.Success)
         {
