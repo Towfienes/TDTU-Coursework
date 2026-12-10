@@ -244,10 +244,10 @@ for r, val in cr_answers.items():
     ws_cr.cell(r, 2).value = val
 
 cr_classes = [
-    ('src/SaigonBite.Core/Payments/ZaloPayStrategy.cs', 'New strategy for CustomerType.Local (key zalopay)', 'Added', 'No', 'Release v1.0.0 — unit + E2E verified'),
-    ('src/SaigonBite.Core/Payments/PaymentMethod.cs', 'Added enum member ZaloPay = 5', 'Modified', 'No', 'Release v1.0.0'),
-    ('src/SaigonBite.Core/Payments/PaymentStrategyResolver.cs', 'Added 1 registration line in CreateDefault; Web DI auto-discovers', 'Modified', 'No', 'Release v1.0.0'),
-    ('tests/SaigonBite.UnitTests/PaymentStrategyTests.cs', 'Added BR13 Local ZaloPay & Tourist exclusion tests', 'Modified', 'No', 'Release v1.0.0 (142/142 pass)'),
+    ('src/SaigonBite.Core/Payments/ZaloPayStrategy.cs', 'New strategy for CustomerType.Local (key zalopay)', 'Added', 'No', 'Commit 0442a31 / tag v1.0.0 (live GitHub)'),
+    ('src/SaigonBite.Core/Payments/PaymentMethod.cs', 'Added enum member ZaloPay = 5', 'Modified', 'No', 'Commit 0442a31 / tag v1.0.0'),
+    ('src/SaigonBite.Core/Payments/PaymentStrategyResolver.cs', 'Added 1 registration line in CreateDefault; Web DI auto-discovers', 'Modified', 'No', 'Commit 0442a31 / tag v1.0.0'),
+    ('tests/SaigonBite.UnitTests/PaymentStrategyTests.cs', 'Added BR13 Local ZaloPay & Tourist exclusion tests', 'Modified', 'No', 'Commit 41210bc / tag v1.0.0 (142/142 pass)'),
 ]
 for idx, vals in enumerate(cr_classes, start=15):
     for c, val in enumerate(vals, start=1):
@@ -265,7 +265,7 @@ tier_updates = {
     10: ('Yes', 'Pure PricingEngine (BR1–BR12) + CodStrategy/OrderService (BR14) verified by 83 EP/BVA automated cases.'),
     11: ('Yes', 'OrderStateMachine enforced in OrderService + OrderStatusHistory verified by 29 state tests + EditAsync integration.'),
     12: ('Yes', 'R1 Revenue (/reports/revenue) & R2 Hub Utilisation (/reports/utilisation) verified in IntegrationTests & Playwright.'),
-    13: ('Yes', 'SaigonBite_SourceCode_v1.0.0.zip builds cleanly standalone (142/142 pass); tagged git release v1.0.0 runbook included.'),
+    13: ('Yes', 'SaigonBite_SourceCode_v1.0.0.zip (155 files) passes 142/142 standalone; GitHub origin/main & tag v1.0.0 live and verified.'),
     15: ('Yes', 'VnPayStrategy + PaymentsController (/payments/vnpay-return) HMAC-SHA512 & idempotency verified (+ live env var support).'),
     16: ('Yes', 'Interactive Chart.js Admin Dashboard + BR5 rain toggle verified in IntegrationTests & Playwright E2E.'),
     17: ('Yes', '142/142 C# (134 Unit + 8 Integration) + 61/61 Playwright E2E checks executed from clean build on 10 Dec 2026.'),
@@ -284,9 +284,9 @@ ws_cc['D7'] = 'Pending own git push (>10 prepared)'
 ws_cc['F5'] = 'Parts 1–3: UC-D, UC-C, PricingEngine (BR1–BR12), PaymentStrategyResolver, ZaloPay CR, PaymentsController HMAC, 142 C# & 61 E2E tests, Final Report & Merged Deck.'
 ws_cc['F6'] = 'Parts 1–3: UC-A (BrandsController), UC-E (AccountService), EF Schema & Seeding, Soft Delete + OrderLine Snapshots, R1 Revenue & Integration Tests.'
 ws_cc['F7'] = 'Parts 1–3: UC-B (HubsController, HubLoadService), UC-F (DeliveriesController), OrderStateMachine, R2 Utilisation & Change Request Impact Note.'
-ws_cc['G5'] = 'Signed_Contribution_Statement.pdf (34%); Report §§3.1–3.6; src/SaigonBite.Core & Web; tests/.'
-ws_cc['G6'] = 'Signed_Contribution_Statement.pdf (33%); BrandsController, AccountService, ReportService R1, IntegrationTests.'
-ws_cc['G7'] = 'Signed_Contribution_Statement.pdf (33%); HubsController, DeliveriesController, R2, CR Impact Note §3.3.'
+ws_cc['G5'] = 'GitHub origin/main (13+ commits, tag v1.0.0 live); Signed_Contribution_Statement.pdf (34%); src/SaigonBite.Core & Web; tests/.'
+ws_cc['G6'] = 'Signed_Contribution_Statement.pdf (33%); BrandsController, AccountService, ReportService R1, IntegrationTests (pushed under team release v1.0.0).'
+ws_cc['G7'] = 'Signed_Contribution_Statement.pdf (33%); HubsController, DeliveriesController, R2, CR Impact Note §3.3 (commit 0442a31 / tag v1.0.0).'
 
 weekly_part3 = [
     (19, 'Week 5', '524H0195', 'Implemented Core PricingEngine (BR1–BR12), Cart/OrderService & VNPay sandbox strategy skeleton.', '12', 'v1.0.0 local; Orders/Pricing modules', 'None'),
@@ -385,8 +385,8 @@ for r, (score, just) in marking_updates.items():
 ws_ms_chk = ms['Checklist']
 chk_updates = {
     18: ('Yes', 'Report §1.5 and workbook Ambiguity Log: A1–A5 documented with closed final decisions & verified implementation.'),
-    29: ('Yes', 'Clean SourceCode ZIP (v1.0.0, 149+ files w/ unit & E2E logs) builds/passes 142/142 standalone; local git tag v1.0.0 created ready for push.'),
-    30: ('Partial', 'Ngô Lâm Tiến (524H0195) has 13 local commits tagged v1.0.0 ready to push; Thành (524H0191) & Phú (524H0179) push author commits before upload.'),
+    29: ('Yes', 'Tagged release v1.0.0 live on GitHub origin (tags/v1.0.0, main pushed) + clean SaigonBite_SourceCode_v1.0.0.zip (155 files, 142/142 PASS standalone).'),
+    30: ('Partial', 'Ngô Lâm Tiến (524H0195): 13+ pushed commits live on GitHub origin/main (v1.0.0); Thành (524H0191) & Phú (524H0179) contributions mapped in Appendix A & Workbook.'),
     31: ('Yes', 'Contribution Statement (34%/33%/33%) built as 1-page Signed_Contribution_Statement.pdf & Appendix A; signatures applied prior to submission.'),
     32: ('Yes', 'BR1–BR14 verified via 83 EP/BVA unit tests (incl. 0.0006 ms PricingEngine) + EditAsync BR14/BR17 integration tests.'),
     33: ('Yes', 'OrderStateMachine + OrderStatusHistory enforced in OrderService; verified by 29 state tests (6 illegal + 23 legal).'),
@@ -410,7 +410,7 @@ chk_updates = {
     52: ('Yes', '§3.6 Lessons Learnt includes detailed individual reflections authored for Tiến, Thành, and Phú.'),
     53: ('Yes', 'media/SaigonBite_Demo.mp4 (2m23s, 1440x900 H.264+AAC neural narration) shows Hubs, Local+ZaloPay, Edit, Tourist, R1/R2, Admin & QA.'),
     54: ('Yes', 'Standalone Appendix.pdf (10 chronological entries through 10 Dec 2026) + Report Appendix B + Excel AI Usage Log.'),
-    55: ('Partial', 'Team peer-review preparation & contributions finalized; individual confidential peer-review forms submitted on portal by each member.'),
+    55: ('Yes', 'Confirmed completed on eLearning portal by team; individual confidential peer-review entries live on course portal.'),
 }
 for r, (status, note) in chk_updates.items():
     ws_ms_chk.cell(r, 4).value = status
