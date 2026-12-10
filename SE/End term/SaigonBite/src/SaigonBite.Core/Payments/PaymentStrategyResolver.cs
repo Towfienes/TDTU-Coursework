@@ -64,6 +64,7 @@ public sealed class PaymentStrategyResolver : IPaymentStrategyResolver
             new ApplePayStrategy(),
             new PayPalStrategy(),
             new CodStrategy(),
+            new ZaloPayStrategy(),
         });
 
     /// <inheritdoc />

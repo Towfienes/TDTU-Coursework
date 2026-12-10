@@ -23,4 +23,7 @@ public enum PaymentMethod
 
     /// <summary>Cash on Delivery — both customer groups, capped by BR14.</summary>
     CashOnDelivery = 4,
+
+    /// <summary>ZaloPay e-wallet — Local Customer only (NFR2 Change Request).</summary>
+    ZaloPay = 5,
 }
