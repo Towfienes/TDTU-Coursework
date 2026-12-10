@@ -1,9 +1,9 @@
 {
   "base": "http://localhost:5080",
-  "orderId": 25,
-  "ranAt": "2026-10-22T18:25:33.149Z",
-  "total": 8,
-  "passed": 8,
+  "orderId": 11,
+  "ranAt": "2026-12-10T10:32:08.222Z",
+  "total": 9,
+  "passed": 9,
   "failed": 0,
   "steps": [
     {
@@ -14,12 +14,17 @@
     {
       "n": "the order is placed and an id is assigned",
       "ok": true,
-      "d": "http://localhost:5080/orders/25"
+      "d": "http://localhost:5080/orders/11"
     },
     {
       "n": "the placed order shows the status Placed",
       "ok": true,
       "d": "Skip to content SaigonBite Menu Hubs Basket My orders EN VI Lan Nguyen Sign out Order placed and payment recorded. ORDER"
+    },
+    {
+      "n": "FR-D12 customer can edit a Placed order using BR17 snapshot",
+      "ok": true,
+      "d": "Skip to content SaigonBite Menu Hubs Basket My orders EN VI Lan Nguyen Sign out Order updated and re-priced from its pla"
     },
     {
       "n": "kitchen moves the order Confirmed → Preparing → Ready",
@@ -44,7 +49,7 @@
     {
       "n": "the order reaches Delivered",
       "ok": true,
-      "d": "Skip to content SaigonBite Menu Hubs Basket My orders EN VI Lan Nguyen Sign out ORDER #25 SaigonBite Ben Thanh 23/10/2026 01:25 · District 1"
+      "d": "Skip to content SaigonBite Menu Hubs Basket My orders EN VI Lan Nguyen Sign out ORDER #11 SaigonBite Ben Thanh 10/12/2026 17:32 · District 1"
     }
   ]
 }

@@ -8,13 +8,13 @@ whether at least one implemented test cites the requirement's business rule.
 
 | Verdict | Count |
 |---|---:|
-| PASS | 35 |
-| PARTIAL | 11 |
+| PASS | 47 |
+| PARTIAL | 0 |
 | FAIL | 0 |
-| **Total requirements** | **46** |
+| **Total requirements** | **47** |
 
-Implemented unit cases mapped to business rules: 113
-across 16 rules.
+Implemented unit cases mapped to business rules: 178
+across 44 rules.
 
 ## 2. Traceability chain
 
@@ -26,63 +26,54 @@ number of implemented tests citing those rules → verdict.
 | 1 | FR-A1 | A | BR12 | — | Brand entity, menu admin | BrandsController | 9 | PASS |
 | 2 | FR-A2 | A | BR12 | — | Catalogue view | BrandsController | 9 | PASS |
 | 3 | FR-A3 | A | BR12 | — | Menu edit form | BrandsController | 9 | PASS |
-| 4 | FR-A4 | A | BR12 | — | Soft-delete filter | DbContext filters | 9 | PASS |
-| 5 | FR-A5 | A | BR12 | — | Availability flag | MenuItemService | 9 | PASS |
-| 6 | FR-A6 | A | BR12 | — | Hub-brand relation | PricingEngine | 9 | PASS |
-| 7 | FR-B1 | B | BR8 | R2 | Hub entity | HubsController | 6 | PASS |
-| 8 | FR-B2 | B | BR8 | R2 | Derived load | HubLoadCalculator | 6 | PASS |
-| 9 | FR-B3 | B | BR8 | R2 | Capacity edit | HubsController | 6 | PASS |
-| 10 | FR-B4 | B | BR8 | R2 | Soft-delete filter | DbContext filters | 6 | PASS |
-| 11 | FR-B5 | B | BR8 | — | Admission rule | OrderAdmissionService | 6 | PASS |
+| 4 | FR-A4 | A | BR12 | — | Soft-delete filter | Data/SaigonBiteDbContext.cs | 10 | PASS |
+| 5 | FR-A5 | A | BR12 | — | Availability flag | BrandsController + MenuItem entity | 9 | PASS |
+| 6 | FR-A6 | A | BR12 | — | Hub-brand relation | OrderService | 9 | PASS |
+| 7 | FR-B1 | B | BR8 | — | Hub entity | HubsController | 7 | PASS |
+| 8 | FR-B2 | B | BR8 | — | Derived load | Services/HubLoadService.cs | 7 | PASS |
+| 9 | FR-B3 | B | BR8 | — | Capacity edit | HubsController | 7 | PASS |
+| 10 | FR-B4 | B | BR8 | — | Soft-delete filter | Data/SaigonBiteDbContext.cs | 8 | PASS |
+| 11 | FR-B5 | B | BR8 | — | Admission rule | Services/HubLoadService.cs + OrderService.cs | 7 | PASS |
 | 12 | FR-C1 | C | BR9 | — | Voucher entity | VouchersController | 11 | PASS |
 | 13 | FR-C2 | C | BR9 | — | Voucher admin | VouchersController | 11 | PASS |
-| 14 | FR-C3 | C | BR9 | — | Voucher validation | VoucherService | 11 | PASS |
+| 14 | FR-C3 | C | BR9 | — | Voucher validation | PricingEngine + OrdersController | 11 | PASS |
 | 15 | FR-D1 | D | BR12 | — | Cart, line limits | OrdersController | 9 | PASS |
-| 16 | FR-D2 | D | BR1 | — | Minimum order | PricingEngine | 4 | PASS |
+| 16 | FR-D2 | D | BR1 | — | Minimum order | PricingEngine | 5 | PASS |
 | 17 | FR-D3 | D | BR2 | — | Coverage check | PricingEngine | 4 | PASS |
 | 18 | FR-D4 | D | BR3 | — | Distance tiers | PricingEngine | 11 | PASS |
 | 19 | FR-D5 | D | BR4 | — | Rush windows | PricingEngine | 10 | PASS |
-| 20 | FR-D6 | D | BR5 | — | Rain surcharge | PricingEngine | 2 | PASS |
+| 20 | FR-D6 | D | BR5 | — | Rain surcharge | PricingEngine | 4 | PASS |
 | 21 | FR-D7 | D | BR6 | — | Free-delivery waiver | PricingEngine | 4 | PASS |
 | 22 | FR-D8 | D | BR7 | — | Quiet Kitchen rule | PricingEngine | 4 | PASS |
 | 23 | FR-D9 | D | BR9 | — | Voucher application | PricingEngine | 11 | PASS |
-| 24 | FR-D10 | D | BR10, BR11 | — | Nine-step order | PricingEngine | 9 | PASS |
-| 25 | FR-D11 | D | BR10 | — | Breakdown view | OrdersController | 3 | PASS |
-| 26 | FR-D12 | D | BR17 | — | Edit while Placed | OrderService | 0 | PARTIAL |
-| 27 | FR-D13 | D | BR16 | — | Cancellation rules | OrderStateMachine | 5 | PASS |
-| 28 | FR-D14 | D | BR17 | — | Price snapshot | Order entity | 0 | PARTIAL |
-| 29 | FR-E1 | E | BR18 | — | Local validation | AccountController | 0 | PARTIAL |
-| 30 | FR-E2 | E | BR18 | — | Tourist validation | AccountController | 0 | PARTIAL |
-| 31 | FR-E3 | E | BR18 | — | Hash + uniqueness | AccountService | 0 | PARTIAL |
-| 32 | FR-E4 | E | BR18 | — | Discriminator schema | DbContext | 0 | PARTIAL |
-| 33 | FR-F1 | F | BR15 | — | Shipper assignment | DeliveriesController | 23 | PASS |
-| 34 | FR-F2 | F | BR15 | — | State machine | OrderStateMachine | 23 | PASS |
-| 35 | FR-F3 | F | BR14 | — | Cash confirmation | DeliveryService | 4 | PASS |
-| 36 | FR-F4 | F | BR15, BR16 | — | Failure path | DeliveryService | 28 | PASS |
-| 37 | FR-P1 | D | BR13 | — | Actor-method map | PaymentStrategyResolver | 7 | PASS |
-| 38 | FR-P2 | D | BR14 | — | COD ceiling | CodStrategy | 4 | PASS |
-| 39 | FR-P3 | D | BR13 | — | Payment record | PaymentService | 7 | PASS |
-| 40 | FR-R1 | — | — | R1 | Revenue aggregation | ReportService | 0 | PARTIAL |
-| 41 | FR-R2 | — | — | R2 | Utilisation aggregation | ReportService | 0 | PARTIAL |
-| 42 | FR-S1 | — | NFR3 | — | Resource files | Localisation | 0 | PARTIAL |
-| 43 | FR-S2 | — | NFR4 | — | Authorisation policy | Policies | 0 | PARTIAL |
-| 44 | FR-S3 | — | — | R1, R2 | Dashboard | AdminController | 0 | PARTIAL |
-| 45 | FR-S4 | — | BR5 | — | Rain flag | AdminController | 2 | PASS |
-| 46 | FR-S5 | — | BR15, NFR5 | — | Audit writer | OrderStatusHistory | 23 | PASS |
+| 24 | FR-D10 | D | BR10, BR11 | — | Nine-step order | PricingEngine | 11 | PASS |
+| 25 | FR-D11 | D | BR10 | — | Breakdown view | OrdersController | 5 | PASS |
+| 26 | FR-D12 | D | BR17 | — | Edit while Placed | OrderService | 4 | PASS |
+| 27 | FR-D13 | D | BR16 | — | Cancellation rules | OrderStateMachine | 6 | PASS |
+| 28 | FR-D14 | D | BR17 | — | Price snapshot | Data/Order.cs | 3 | PASS |
+| 29 | FR-E1 | E | BR18 | — | Local validation | AccountController | 2 | PASS |
+| 30 | FR-E2 | E | BR18 | — | Tourist validation | AccountController | 2 | PASS |
+| 31 | FR-E3 | E | BR18 | — | Hash + uniqueness | AccountService | 2 | PASS |
+| 32 | FR-E4 | E | BR18 | — | Discriminator schema | DbContext | 2 | PASS |
+| 33 | FR-F1 | F | BR15 | — | Shipper assignment | DeliveriesController | 24 | PASS |
+| 34 | FR-F2 | F | BR15 | — | State machine | OrderStateMachine | 24 | PASS |
+| 35 | FR-F3 | F | BR14 | — | Cash confirmation | DeliveriesController + Services/OrderService.cs | 5 | PASS |
+| 36 | FR-F4 | F | BR15, BR16 | — | Failure path | DeliveriesController + Services/OrderService.cs | 30 | PASS |
+| 37 | FR-P1 | D | BR13 | — | Actor-method map | PaymentStrategyResolver | 9 | PASS |
+| 38 | FR-P2 | D | BR14 | — | COD ceiling | CodStrategy | 5 | PASS |
+| 39 | FR-P3 | D | BR13 | — | Payment record | Services/Payments + PaymentsController + PaymentRecord | 9 | PASS |
+| 40 | FR-P4 | D | Tier 4 instructor table; BR13 | — | Sandbox adapter and callback validation | VnPayStrategy + PaymentsController + PaymentRecord | 10 | PASS |
+| 41 | FR-R1 | A | R1 | R1 | Revenue aggregation | ReportService | 1 | PASS |
+| 42 | FR-R2 | B | R2 | R2 | Utilisation aggregation | ReportService | 1 | PASS |
+| 43 | FR-S1 | E | NFR3 | — | Resource files | Localisation | 1 | PASS |
+| 44 | FR-S2 | E | NFR4 | — | Authorisation policy | Policies | 3 | PASS |
+| 45 | FR-S3 | A/B | Tier 4 instructor table; R1, R2 | R1, R2 | Dashboard | AdminController | 2 | PASS |
+| 46 | FR-S4 | D | BR5 | — | Rain flag | AdminController | 5 | PASS |
+| 47 | FR-S5 | D | BR15, NFR5 | — | Audit writer | OrderStatusHistory | 25 | PASS |
 
 ## 3. Gaps and how they are covered
 
-| FR-D12 | BR17 | PARTIAL | no unit case cites this rule; covered structurally or at the web layer |
-| FR-D14 | BR17 | PARTIAL | no unit case cites this rule; covered structurally or at the web layer |
-| FR-E1 | BR18 | PARTIAL | no unit case cites this rule; covered structurally or at the web layer |
-| FR-E2 | BR18 | PARTIAL | no unit case cites this rule; covered structurally or at the web layer |
-| FR-E3 | BR18 | PARTIAL | no unit case cites this rule; covered structurally or at the web layer |
-| FR-E4 | BR18 | PARTIAL | no unit case cites this rule; covered structurally or at the web layer |
-| FR-R1 | — | PARTIAL | no unit case cites this rule; covered structurally or at the web layer |
-| FR-R2 | — | PARTIAL | no unit case cites this rule; covered structurally or at the web layer |
-| FR-S1 | NFR3 | PARTIAL | no unit case cites this rule; covered structurally or at the web layer |
-| FR-S2 | NFR4 | PARTIAL | no unit case cites this rule; covered structurally or at the web layer |
-| FR-S3 | — | PARTIAL | no unit case cites this rule; covered structurally or at the web layer |
+None — every requirement has a component and at least one citing test.
 
 ## 4. Design drift: Part 1 names versus Part 3 code
 
@@ -96,7 +87,8 @@ of them, and the difference is recorded here instead of being edited out of hist
 | OrderAdmissionService | Services/HubLoadService.cs + OrderService.cs | consolidated while implementing |
 | VoucherService | PricingEngine + OrdersController | consolidated while implementing |
 | DeliveryService | DeliveriesController + Services/OrderService.cs | consolidated while implementing |
-| PaymentService | Services/Payments + PaymentRecord | consolidated while implementing |
+| PaymentService | Services/Payments + PaymentsController + PaymentRecord | consolidated while implementing |
+| VnPayStrategy / PaymentService | VnPayStrategy + PaymentsController + PaymentRecord | consolidated while implementing |
 | DbContext filters | Data/SaigonBiteDbContext.cs | consolidated while implementing |
 | Order entity | Data/Order.cs | consolidated while implementing |
 | Code-First migration | Data/Migrations | consolidated while implementing |

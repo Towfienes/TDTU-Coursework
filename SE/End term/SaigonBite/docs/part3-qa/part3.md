@@ -231,6 +231,6 @@ result is a reflection rather than a summary.
 |---|---|---|
 | Ngô Lâm Tiến | 524H0195 | You owned use case D and the shared pricing and payment module. What did you get wrong about the pricing order of calculation before the tests caught it, and what would you design differently next time? |
 | Nguyễn Công Thành | 524H0191 | You owned use case A and report R1. What did you learn about soft deletion from the moment you had to keep a deleted menu item readable inside a delivered order? |
-| `<TBD>` | `<TBD>` | You owned use case B, report R2 and the change-request impact note. What surprised you about deriving hub load, and how did the change-request preparation change how you wrote the report? |
+| Nguyễn Trọng Phú | 524H0179 | You owned use case B, use case F, report R2 and the change-request impact note. What surprised you about deriving hub load, and how did the change-request preparation change how you wrote the report? |
 
 *Each member replaces their row with their own reflection before submission.*

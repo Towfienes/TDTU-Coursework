@@ -1,6 +1,6 @@
 {
   "base": "http://localhost:5080",
-  "ranAt": "2026-10-22T18:25:36.724Z",
+  "ranAt": "2026-12-10T10:32:13.110Z",
   "total": 7,
   "passed": 7,
   "failed": 0,
@@ -33,7 +33,7 @@
     {
       "n": "the tourist order is placed",
       "ok": true,
-      "d": "order 28, /orders/28"
+      "d": "order 14, /orders/14"
     },
     {
       "n": "the tourist order stores the hotel delivery address",

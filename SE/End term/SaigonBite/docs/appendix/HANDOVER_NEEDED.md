@@ -1,4 +1,4 @@
-# Human and external checks — updated 24 October 2026
+# Human and external checks — updated 6 November 2026
 
 ## Part 1
 
@@ -16,11 +16,11 @@
 
 | # | Item | Weight at risk | Why the agent cannot do it |
 |---|---|---|---|
-| 1 | **Public Figma link**, 4-stage prototype | 20 % (Part 2) | Needs your Figma account. `prototype/` has a 1:1 clickable HTML build, eight rendered screens and an import guide |
+| 1 | **Figma native content and interactions** | Part 2 | Link supplied 6 Nov; screenshot shows empty Page 1 and Anyone/View. Anonymous automated browser blocked by CloudFront 403. Import 52 prepared SVGs, create components, wire flows, verify in an incognito window. See prototype/FIGMA_IMPORT.md. |
 | 2 | **Video narration**, and a re-record covering both customer types end to end | 10 % (Video) | `media/SaigonBite_Demo.mp4` is a real 32-second capture; `media/narration.md` has a 16-shot script and the Vietnamese voice-over text |
 | 3 | **Individual Lessons Learnt** reflections | 10 % (Final report) | Section 9.2 of Part 3 has a prompt per member and the table is intentionally empty |
 | 4 | **Live demo rehearsal** on a clean database | 5 % (Part 3 demo) | Follow `media/narration.md` shots 1–16; the add-to-cart path now works |
-| 5 | **Presentations 1, 2 and 3** | 5 % + 5 % + 5 % | `slides/Part1_Pitch.pdf` and `slides/Part2_DesignReview.md` are ready to speak from |
+| 5 | **Presentations 1, 2 and 3** | 5 % + 5 % + 5 % | Presentation 1: `slides/Part1_Pitch.pdf`. Presentation 2: `slides/Part2_DesignReview.pdf` / `.pptx` with `Part2_SpeakerNotes_VI.md`, and the English script in `slides/Part2_DesignReview.md`. The PPTX has not been opened in PowerPoint here — check it once. Rehearsal and timing are still yours |
 | 6 | **GitHub push + tag** `v1.0.0` | Part 3 deliverable | Local repository and history are ready; pushing needs your credentials |
 | 7 | **VNPay sandbox** keys in `.env` | Tier 4 evidence | Requires merchant signup. The mock gateway keeps the demo working without it |
 | 8 | **eLearning submission** + Google link | everything | Your account |
@@ -29,4 +29,8 @@
 
 ## Verification status
 
-Earlier Part 2/3 counts and claims are historical; they were not rerun or certified during this Part 1 revision. Recheck the relevant artefacts before their own submissions.
+The old standalone A4/TNR Part 2 report was superseded by the cumulative course-template Parts 1–2 DOCX/PDF. Cover date 09/11/2026, per user. Reproducible checks and exact counts: docs/part2-design/VERIFICATION.md.
+
+The supplied Figma URL is recorded, not certified complete. Screenshot evidence shows an empty canvas. Live rehearsal, portal upload, instructor Core MVC acceptance and Part 3 sandbox/test evidence remain open.
+
+Part 3 counts/claims are historical and were not rerun for this report revision.

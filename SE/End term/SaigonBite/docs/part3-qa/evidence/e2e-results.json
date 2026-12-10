@@ -1,10 +1,10 @@
 {
   "base": "http://localhost:5080",
-  "ranAt": "2026-10-22T18:25:26.979Z",
-  "total": 17,
-  "passed": 17,
+  "ranAt": "2026-12-10T10:31:59.840Z",
+  "total": 19,
+  "passed": 19,
   "failed": 0,
-  "screenshotDir": "/home/towfienes/TDTU/SE/End term/SaigonBite/docs/part3-qa/screenshots",
+  "screenshotDir": "C:\\TDTU-migration\\TDTU\\SE\\End term\\SaigonBite\\docs\\part3-qa\\screenshots",
   "results": [
     {
       "name": "NFR3 GET / responds",
@@ -85,6 +85,16 @@
       "name": "FR-S1 language toggle present",
       "ok": true,
       "detail": "EN"
+    },
+    {
+      "name": "FR-S1 language toggle switches EN/VI",
+      "ok": true,
+      "detail": "VI text verified and restored EN"
+    },
+    {
+      "name": "NFR3 /favicon.ico served cleanly",
+      "ok": true,
+      "detail": "status 200"
     },
     {
       "name": "NFR3 landing page console is clean",

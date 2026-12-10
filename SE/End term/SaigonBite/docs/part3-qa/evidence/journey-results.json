@@ -1,8 +1,8 @@
 {
   "base": "http://localhost:5080",
-  "ranAt": "2026-10-22T18:25:29.767Z",
-  "total": 17,
-  "passed": 17,
+  "ranAt": "2026-12-10T10:32:04.564Z",
+  "total": 18,
+  "passed": 18,
   "failed": 0,
   "steps": [
     {
@@ -48,12 +48,17 @@
     {
       "name": "checkout displays a price breakdown",
       "ok": true,
-      "detail": "status 200, 1303 chars"
+      "detail": "status 200, 1323 chars"
     },
     {
-      "name": "BR13 local customer sees only local methods",
+      "name": "BR13 local customer sees only local methods (incl. ZaloPay CR)",
       "ok": true,
-      "detail": "local=true tourist=false"
+      "detail": "local=true zalopay=true tourist=false"
+    },
+    {
+      "name": "NFR4 / FR-S2 customer receives 403 on /admin",
+      "ok": true,
+      "detail": "status 403"
     },
     {
       "name": "kitchen staff signs in",
@@ -78,17 +83,17 @@
     {
       "name": "R1 revenue report renders",
       "ok": true,
-      "detail": "status 200, 1004 chars"
+      "detail": "status 200, 996 chars, url=http://localhost:5080/reports/revenue"
     },
     {
       "name": "R2 hub utilisation report renders",
       "ok": true,
-      "detail": "status 200, 1025 chars"
+      "detail": "status 200, 1024 chars, url=http://localhost:5080/reports/utilisation"
     },
     {
       "name": "admin dashboard shows the heavy-rain flag (BR5)",
       "ok": true,
-      "detail": "1265 chars"
+      "detail": "1262 chars"
     }
   ]
 }

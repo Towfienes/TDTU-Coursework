@@ -1,0 +1,76 @@
+﻿=== RUN tests/SaigonBite.E2ETests/run-e2e.mjs ===
+PASS  NFR3 GET / responds — status 200
+PASS  NFR3 GET / has content — 1717 chars
+PASS  NFR3 GET /account/login responds — status 200
+PASS  NFR3 GET /account/login has content — 431 chars
+PASS  NFR3 GET /account/register/local responds — status 200
+PASS  NFR3 GET /account/register/local has content — 429 chars
+PASS  NFR3 GET /account/register/tourist responds — status 200
+PASS  NFR3 GET /account/register/tourist has content — 480 chars
+PASS  NFR3 no horizontal scroll at 390px — overflow 0px
+PASS  NFR3 no horizontal scroll at 768px — overflow 0px
+PASS  NFR3 no horizontal scroll at 1440px — overflow 0px
+PASS  NFR4 /orders refuses anonymous access — redirected to login
+PASS  NFR4 /admin refuses anonymous access — redirected to login
+PASS  NFR4 /reports/revenue refuses anonymous access — redirected to login
+PASS  NFR4 /deliveries refuses anonymous access — redirected to login
+PASS  FR-S1 language toggle present — EN
+PASS  FR-S1 language toggle switches EN/VI — VI text verified and restored EN
+PASS  NFR3 /favicon.ico served cleanly — status 200
+PASS  NFR3 landing page console is clean
+
+19/19 checks passed
+=== RUN tests/SaigonBite.E2ETests/journey.mjs ===
+PASS  local customer signs in — http://localhost:5080/brands
+PASS  brands page loads for the customer — status 200
+PASS  a hub can be selected — http://localhost:5080/brands?hubId=1
+PASS  menu items are listed with prices — 2194 chars on the page
+PASS  add-to-cart control is rendered for a customer — 29 forms
+PASS  an item can be added to the cart — http://localhost:5080/brands?hubId=1
+PASS  cart page loads — status 200
+PASS  cart holds the added item — Skip to content SaigonBite Menu Hubs Basket My orders EN VI Lan Nguyen Sign out USE CASE D · ORDERS Your basket One hub per basket. The price below is what the 
+PASS  checkout displays a price breakdown — status 200, 1323 chars
+PASS  BR13 local customer sees only local methods (incl. ZaloPay CR) — local=true zalopay=true tourist=false
+PASS  NFR4 / FR-S2 customer receives 403 on /admin — status 403
+PASS  kitchen staff signs in
+PASS  shipper signs in
+PASS  delivery board loads for the shipper — status 200
+PASS  admin signs in
+PASS  R1 revenue report renders — status 200, 996 chars, url=http://localhost:5080/reports/revenue
+PASS  R2 hub utilisation report renders — status 200, 1024 chars, url=http://localhost:5080/reports/utilisation
+PASS  admin dashboard shows the heavy-rain flag (BR5) — 1262 chars
+
+18/18 journey checks passed
+=== RUN tests/SaigonBite.E2ETests/lifecycle.mjs ===
+PASS  checkout shows every BR10 component — Skip to content SaigonBite Menu Hubs Basket My orders EN VI Lan Nguyen Sign out USE CASE D · ORDERS Checkout Check the b
+PASS  the order is placed and an id is assigned — http://localhost:5080/orders/11
+PASS  the placed order shows the status Placed — Skip to content SaigonBite Menu Hubs Basket My orders EN VI Lan Nguyen Sign out Order placed and payment recorded. ORDER
+PASS  FR-D12 customer can edit a Placed order using BR17 snapshot — Skip to content SaigonBite Menu Hubs Basket My orders EN VI Lan Nguyen Sign out Order updated and re-priced from its pla
+PASS  kitchen moves the order Confirmed → Preparing → Ready — Confirmed | Preparing | Ready
+PASS  BR15: the business layer refuses the kitchen the shipper transition — state stayed Ready
+PASS  admin assigns a shipper to the ready order — assignment submitted
+PASS  shipper drives the order to Delivered — OutForDelivery → Delivered → cash confirmed → Delivered retried
+PASS  the order reaches Delivered — Skip to content SaigonBite Menu Hubs Basket My orders EN VI Lan Nguyen Sign out ORDER #11 SaigonBite Ben Thanh 10/12/2026 17:32 · District 1
+
+9/9 lifecycle checks passed
+=== RUN tests/SaigonBite.E2ETests/crud.mjs ===
+PASS  admin can toggle the heavy-rain flag — flag switched
+PASS  an order can be placed with rain on — order 12, totals seen 35000,105000,135000,105000,10500,94500,25000,5000,10000,135000
+PASS  an order can be placed with rain off — order 13, totals seen 35000,105000,125000,105000,10500,94500,25000,5000,125000
+PASS  BR5: the rain surcharge adds exactly 10,000 to the rounded total — order 12 total 135000 − order 13 total 125000 = 10000
+PASS  the voucher create form loads — status 200
+PASS  a voucher created through the UI appears in the list — AUTOTEST30752
+PASS  the brand edit form loads — status 200
+PASS  the brand edit form posts somewhere — /Brands/Edit?id=1
+
+8/8 CRUD checks passed
+=== RUN tests/SaigonBite.E2ETests/tourist.mjs ===
+PASS  the tourist registration form asks for a passport, not a mobile number — Skip to content SaigonBite Menu Hubs EN VI Sign in Register REGISTER · FOREIGN VISITOR Foreign visitor Passport number, 
+PASS  the seeded tourist account signs in — http://localhost:5080/brands
+PASS  a tourist can fill a basket — http://localhost:5080/brands?hubId=1
+PASS  BR13: the tourist is offered Apple Pay, PayPal and cash only — ApplePay, CashOnDelivery, PayPal
+PASS  BR10: the tourist checkout shows the full breakdown — Skip to content SaigonBite Menu Hubs Basket My orders EN VI Emma Wilson Sign out USE CASE D · ORDERS
+PASS  the tourist order is placed — order 14, /orders/14
+PASS  the tourist order stores the hotel delivery address — Skip to content SaigonBite Menu Hubs Basket My orders EN VI Emma Wilson Sign out Order placed and payment recorded. ORDE
+
+7/7 tourist checks passed
