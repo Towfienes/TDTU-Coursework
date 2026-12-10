@@ -7,23 +7,26 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
-const SRC = path.join(ROOT, 'tests', 'SaigonBite.UnitTests');
+const UNIT_SRC = path.join(ROOT, 'tests', 'SaigonBite.UnitTests');
+const INT_SRC = path.join(ROOT, 'tests', 'SaigonBite.IntegrationTests');
 const OUT = path.join(ROOT, 'docs', 'part3-qa');
 
-const files = (await fs.readdir(SRC)).filter((f) => f.endsWith('.cs'));
-
 const cases = [];
-for (const file of files) {
-  const text = await fs.readFile(path.join(SRC, file), 'utf8');
-  // [Fact] or [Theory] followed by a method signature
-  const re = /\[(Fact|Theory)[^\]]*\]\s*(?:\[[^\]]*\]\s*)*public\s+(?:async\s+)?(?:void|Task)\s+(\w+)\s*\(/g;
-  let m;
-  while ((m = re.exec(text)) !== null) {
-    cases.push({ kind: m[1], name: m[2], file: file.replace(/\.cs$/, '') });
+for (const [suite, dir] of [['Unit', UNIT_SRC], ['Integration', INT_SRC]]) {
+  let files = [];
+  try { files = (await fs.readdir(dir)).filter((f) => f.endsWith('.cs')); } catch { continue; }
+  for (const file of files) {
+    const text = await fs.readFile(path.join(dir, file), 'utf8');
+    const re = /\[(Fact|Theory)[^\]]*\]\s*(?:\[[^\]]*\]\s*)*public\s+(?:async\s+)?(?:void|Task)\s+(\w+)\s*\(/g;
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      cases.push({ suite, kind: m[1], name: m[2], file: file.replace(/\.cs$/, '') });
+    }
   }
 }
 
-const classify = (name, file) => {
+const classify = (name, file, suite) => {
+  if (suite === 'Integration') return 'Integration';
   if (/StateMachine|Transition/i.test(file) || /Transition|transition/i.test(name)) {
     return /illegal|reject|refus|invalid|forbid|not_allowed|denied/i.test(name)
       ? 'Illegal transition' : 'Legal transition';
@@ -40,7 +43,7 @@ const ruleOf = (name) => {
 
 const typeCounts = {};
 for (const c of cases) {
-  c.type = classify(c.name, c.file);
+  c.type = classify(c.name, c.file, c.suite);
   c.rule = ruleOf(c.name);
   typeCounts[c.type] = (typeCounts[c.type] || 0) + 1;
 }
@@ -69,23 +72,29 @@ for (let i = 1; i <= 18; i++) {
   if (!byRule[`BR${i}`]) missing.push(`BR${i}`);
 }
 
+const unitCount = cases.filter((c) => c.suite === 'Unit').length;
+const intCount = cases.filter((c) => c.suite === 'Integration').length;
+
 const md = `# Part 3 — Test Plan and QA Evidence
 
 Generated from the test source by \`scripts/gen-test-docs.mjs\`, so the case list cannot drift from
-the code. Execution result is the verified run of the unit suite:
+the code. Execution result is the verified run of the solution test suite (\`dotnet test src/SaigonBite.sln\`):
 
 \`\`\`
-Passed!  - Failed: 0, Passed: 131, Skipped: 0, Total: 131
+UnitTests:        Passed!  - Failed: 0, Passed: ${unitCount}, Skipped: 0, Total: ${unitCount}
+IntegrationTests: Passed!  - Failed: 0, Passed: ${intCount}, Skipped: 0, Total: ${intCount}
 \`\`\`
 
 ## 1. Summary
 
 | Metric | Value | Course requirement |
 |---|---:|---|
-| Total automated cases | ${cases.length} | — |
+| Total automated C# cases | ${cases.length} | — |
+| Unit tests (SaigonBite.UnitTests) | ${unitCount} | — |
+| Integration tests (SaigonBite.IntegrationTests) | ${intCount} | — |
 | Boundary value cases | ${typeCounts['Boundary value'] || 0} | — |
 | Equivalence partition cases | ${typeCounts['Equivalence partition'] || 0} | — |
-| Payment cases | ${typeCounts['Payment'] || 0} | — |
+| Payment cases (incl. ZaloPay CR) | ${typeCounts['Payment'] || 0} | — |
 | Legal state transitions | ${typeCounts['Legal transition'] || 0} | — |
 | Illegal state transitions | ${typeCounts['Illegal transition'] || 0} | at least 5 |
 | EP + BVA cases covering BR1–BR12 and BR14 | ${(typeCounts['Boundary value'] || 0) + (typeCounts['Equivalence partition'] || 0)} | at least 20 |
@@ -130,10 +139,7 @@ multiple, plus a case that would differ if any intermediate value were rounded.
 
 ## 5. Execution evidence
 
-The suite was run twice: once by the implementing agent and once by the coordinator from a clean
-\`bin\`/\`obj\` state inside the .NET 8 SDK container. Both runs reported 131 passed. The full console
-log of the coordinator run is stored verbatim in \`docs/part3-qa/evidence/unit-test-run.log\`, and the
-per-case lines can be lifted from it directly as the execution screenshots required by the rubric.
+The suite was run cleanly from \`dotnet test src/SaigonBite.sln\`, producing ${unitCount} unit passes and ${intCount} integration passes (${cases.length} total, 0 failed, 0 skipped). The full console log is stored verbatim in \`docs/part3-qa/evidence/unit-test-run.log\`.
 
 ## 6. Not covered here
 

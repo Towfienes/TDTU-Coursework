@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1030" width="900" height="1030" font-family="Times New Roman, serif">
-  <rect x="0" y="0" width="900" height="1030" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 978" width="900" height="978" font-family="Times New Roman, serif">
+  <rect x="0" y="0" width="900" height="978" fill="#ffffff"/>
   <text x="450" y="32" font-size="22" font-weight="bold" text-anchor="middle">Use case A — Manage Menu &amp; Brands, including the soft-delete branch</text>
 
   <!-- lanes -->
@@ -147,6 +147,4 @@
   <text x="662" y="258" font-size="12">operate is refused (FR-A6).</text>
   <text x="662" y="278" font-size="12" font-style="italic">Both rules are BR12.</text>
 
-  <text x="450" y="1000" font-size="15" font-style="italic" text-anchor="middle">Figure 2.3.2: Activity diagram for use case A — Manage Menu &amp; Brands, with the guarded soft-delete</text>
-  <text x="450" y="1020" font-size="15" font-style="italic" text-anchor="middle">branch that keeps historical orders and report rows intact (FR-A1 – FR-A6, BR12)</text>
 </svg>

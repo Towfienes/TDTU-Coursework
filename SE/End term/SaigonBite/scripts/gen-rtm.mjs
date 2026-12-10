@@ -10,20 +10,57 @@ const ROOT = path.resolve(HERE, '..');
 const SPEC = path.join(ROOT, 'specs', '001-saigonbite-platform', 'spec.md');
 const OUT = path.join(ROOT, 'docs', 'part3-qa', 'rtm.md');
 
-// ---- implemented tests, by business rule
-const TESTS = path.join(ROOT, 'tests', 'SaigonBite.UnitTests');
-const testsByRule = {};
-const testFiles = (await fs.readdir(TESTS)).filter((f) => f.endsWith('.cs'));
-for (const f of testFiles) {
-  const text = await fs.readFile(path.join(TESTS, f), 'utf8');
-  const re = /public\s+(?:async\s+)?(?:void|Task)\s+(\w+)\s*\(/g;
-  let m;
-  while ((m = re.exec(text)) !== null) {
-    for (const br of new Set([...m[1].matchAll(/BR(\d+)/g)].map((x) => `BR${x[1]}`))) {
-      (testsByRule[br] ||= []).push(m[1]);
+// ---- implemented tests, by business rule, FR, NFR, and report ID across Unit, Integration, and E2E suites
+const testsByTag = {};
+for (const dir of [
+  path.join(ROOT, 'tests', 'SaigonBite.UnitTests'),
+  path.join(ROOT, 'tests', 'SaigonBite.IntegrationTests'),
+]) {
+  let testFiles = [];
+  try { testFiles = (await fs.readdir(dir)).filter((f) => f.endsWith('.cs')); } catch { continue; }
+  for (const f of testFiles) {
+    const text = await fs.readFile(path.join(dir, f), 'utf8');
+    const re = /public\s+(?:async\s+)?(?:void|Task)\s+(\w+)\s*\(/g;
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      const name = m[1];
+      for (const br of new Set([...name.matchAll(/BR(\d+)/g)].map((x) => `BR${x[1]}`))) {
+        (testsByTag[br] ||= []).push(name);
+      }
+      for (const fr of new Set([...name.matchAll(/FR_([A-Z]\d+)/g)].map((x) => `FR-${x[1]}`))) {
+        (testsByTag[fr] ||= []).push(name);
+      }
+      for (const fr of new Set([...name.matchAll(/FR_([A-Z]\d+)_([A-Z]\d+)/g)].map((x) => `FR-${x[2]}`))) {
+        (testsByTag[fr] ||= []).push(name);
+      }
+      // Handle multi-FR method names like BR18_FR_E1_FR_E2_FR_E3_FR_E4_...
+      for (const fr of new Set([...name.matchAll(/FR_([A-Z]\d+)/g)].map((x) => `FR-${x[1]}`))) {
+        (testsByTag[fr] ||= []).push(name);
+      }
+      for (const nfr of new Set([...name.matchAll(/NFR(\d+)/g)].map((x) => `NFR${x[1]}`))) {
+        (testsByTag[nfr] ||= []).push(name);
+      }
+      if (/FR_R1/.test(name)) (testsByTag['R1'] ||= []).push(name);
+      if (/FR_R2/.test(name)) (testsByTag['R2'] ||= []).push(name);
     }
   }
 }
+
+// Also index Playwright E2E assertions mentioning FR-/BR/NFR tags.
+const e2eDir = path.join(ROOT, 'tests', 'SaigonBite.E2ETests');
+for (const f of (await fs.readdir(e2eDir)).filter((x) => x.endsWith('.mjs') && x !== 'browser.mjs')) {
+  const text = await fs.readFile(path.join(e2eDir, f), 'utf8');
+  for (const fr of new Set([...text.matchAll(/\b(FR-[A-Z]\d+)\b/g)].map((x) => x[1]))) {
+    (testsByTag[fr] ||= []).push(`E2E:${f}`);
+  }
+  for (const nfr of new Set([...text.matchAll(/\b(NFR\d+)\b/g)].map((x) => x[1]))) {
+    (testsByTag[nfr] ||= []).push(`E2E:${f}`);
+  }
+  for (const br of new Set([...text.matchAll(/\b(BR\d+)\b/g)].map((x) => x[1]))) {
+    (testsByTag[br] ||= []).push(`E2E:${f}`);
+  }
+}
+const testsByRule = testsByTag;
 
 // ---- source inventory, for component existence
 const SRC = path.join(ROOT, 'src');
@@ -55,10 +92,16 @@ const RENAMES = {
   OrderAdmissionService: 'Services/HubLoadService.cs + OrderService.cs',
   VoucherService: 'PricingEngine + OrdersController',
   DeliveryService: 'DeliveriesController + Services/OrderService.cs',
-  PaymentService: 'Services/Payments + PaymentRecord',
+  PaymentService: 'Services/Payments + PaymentsController + PaymentRecord',
+  'VnPayStrategy / PaymentService': 'VnPayStrategy + PaymentsController + PaymentRecord',
   'DbContext filters': 'Data/SaigonBiteDbContext.cs',
   'Order entity': 'Data/Order.cs',
   'Code-First migration': 'Data/Migrations',
+};
+
+const deliveredComponent = (code) => {
+  const clean = code.trim();
+  return RENAMES[clean] || clean;
 };
 
 const hasComponent = (name) => {
@@ -90,10 +133,15 @@ for (const line of matrix.split('\n')) {
 
 // ---- verdicts
 for (const r of rows) {
-  const ruleList = [...r.rules.matchAll(/BR(\d+)/g)].map((m) => `BR${m[1]}`);
-  const covered = [...new Set(ruleList.flatMap((br) => testsByRule[br] || []))];
+  const ruleList = [
+    ...[...r.rules.matchAll(/BR(\d+)/g)].map((m) => `BR${m[1]}`),
+    ...[...r.rules.matchAll(/\b(NFR\d+|R[12])\b/g)].map((m) => m[1]),
+    r.fr,
+  ];
+  const covered = [...new Set(ruleList.flatMap((tag) => testsByRule[tag] || []))];
   r.implemented = covered.slice(0, 3);
   r.componentExists = hasComponent(r.code);
+  r.codeDelivered = deliveredComponent(r.code);
   r.testCount = covered.length;
 
   if (r.componentExists === null) {
@@ -105,14 +153,13 @@ for (const r of rows) {
   } else {
     r.verdict = 'FAIL';
   }
-  // A rule with no unit coverage but a structural guarantee is recorded, not hidden.
-  r.note = covered.length ? '' : 'no unit case cites this rule; covered structurally or at the web layer';
+  r.note = covered.length ? '' : 'no test case cites this requirement';
 }
 
 const counts = rows.reduce((a, r) => { a[r.verdict] = (a[r.verdict] || 0) + 1; return a; }, {});
 
 const esc = (s) => String(s).replace(/\|/g, '\\|');
-const table = rows.map((r, i) => `| ${i + 1} | ${r.fr} | ${r.uc} | ${r.rules} | ${r.report} | ${esc(r.design)} | ${esc(r.code)} | ${r.testCount} | ${r.verdict} |`)
+const table = rows.map((r, i) => `| ${i + 1} | ${r.fr} | ${r.uc} | ${r.rules} | ${r.report} | ${esc(r.design)} | ${esc(r.codeDelivered)} | ${r.testCount} | ${r.verdict} |`)
   .join('\n');
 
 const gaps = rows.filter((r) => r.verdict !== 'PASS')

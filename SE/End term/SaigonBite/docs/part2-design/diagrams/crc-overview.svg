@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 1120" width="970" height="1120" font-family="Times New Roman, serif">
-  <rect x="0" y="0" width="970" height="1120" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 1042" width="970" height="1042" font-family="Times New Roman, serif">
+  <rect x="0" y="0" width="970" height="1042" fill="#ffffff"/>
   <text x="485" y="36" font-size="24" font-weight="bold" text-anchor="middle">CRC cards for the six classes that carry the design</text>
   <text x="485" y="58" font-size="15" font-style="italic" text-anchor="middle">Class · Responsibilities · Collaborators — full tables for ten classes are in part2.md, Section 4</text>
 
@@ -57,7 +57,7 @@
   <text x="932" y="425" font-size="14" font-style="italic" text-anchor="end" fill="#4c2c73">«utility»</text>
   <text x="518" y="466" font-size="14" font-weight="bold">Responsibilities</text>
   <text x="518" y="490" font-size="14">• CanTransition(from, to, actor) is the whole of BR15</text>
-  <text x="518" y="512" font-size="14">• Demands a reason for staff cancellation (BR16, A5)</text>
+  <text x="518" y="512" font-size="14">• Demands a reason for staff cancellation (BR16)</text>
   <text x="518" y="534" font-size="14">• IsTerminal answers for Delivered, Cancelled, Failed</text>
   <text x="518" y="556" font-size="14">• AllowedNext shapes the buttons; it never enforces alone</text>
   <text x="518" y="578" font-size="14">• Rejects every unlisted pair, server-side (NFR6)</text>
@@ -95,6 +95,4 @@
   <text x="518" y="954" font-size="14">IPaymentStrategy · PaymentMethod · CustomerType · DI container</text>
   <text x="518" y="984" font-size="14" font-style="italic">The only place that knows all five names.</text>
 
-  <text x="485" y="1064" font-size="15" font-style="italic" text-anchor="middle">Figure 2.4.1: CRC cards for Order, OrderService, PricingEngine, OrderStateMachine, IPaymentStrategy and</text>
-  <text x="485" y="1086" font-size="15" font-style="italic" text-anchor="middle">PaymentStrategyResolver</text>
 </svg>

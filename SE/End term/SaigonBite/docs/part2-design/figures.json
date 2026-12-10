@@ -1,42 +1,87 @@
 [
   {
     "id": "2.1.1",
-    "caption": "Figure 2.1.1: Overall use case diagram of SaigonBite, with the abstract Customer generalising Local Customer and Foreign Tourist, and the two «include» steps of use case D.",
+    "caption": "Figure 2.1.1: System boundary, Customer generalisation and use cases A–F, payments and reports",
     "file": "diagrams/use-case-overall.svg"
   },
   {
     "id": "2.3.1",
-    "caption": "Figure 2.3.1: Sequence diagram for use case D, from the checkout request to the persisted order, the price snapshot and the audit row (FR-D1 – FR-D14, FR-P1 – FR-P3, BR9 – BR17).",
+    "caption": "Figure 2.3.1: UC-D placement collaboration, frozen price inputs and transactional initial history",
     "file": "diagrams/uc-D-sequence.svg"
   },
   {
     "id": "2.3.2",
-    "caption": "Figure 2.3.2: Activity diagram for use case A — Manage Menu & Brands, with the guarded soft-delete branch that keeps historical orders and report rows intact (FR-A1 – FR-A6, BR12).",
+    "caption": "Figure 2.3.2: UC-A Admin operations, validation and historical-data-preserving soft delete",
     "file": "diagrams/uc-A-activity.svg"
   },
   {
     "id": "2.3.3",
-    "caption": "Figure 2.3.3: Order state diagram — eight states, eight permitted transitions, the actor of each and the guard the business layer evaluates (BR15, BR16).",
+    "caption": "Figure 2.3.3: UC-B capacity validation, derived load and the 90 percent admission guard",
+    "file": "diagrams/uc-B-activity.svg"
+  },
+  {
+    "id": "2.3.4",
+    "caption": "Figure 2.3.4: Eight order states with authorised transitions, COD guard and terminal outcomes",
     "file": "diagrams/order-state.svg"
   },
   {
     "id": "2.4.1",
-    "caption": "Figure 2.4.1: CRC cards for Order, OrderService, PricingEngine, OrderStateMachine, IPaymentStrategy and PaymentStrategyResolver.",
+    "caption": "Figure 2.4.1: Overview of the six central CRC collaborations",
     "file": "diagrams/crc-overview.svg"
   },
   {
     "id": "2.4.2",
-    "caption": "Figure 2.4.2: SaigonBite class diagram — the twelve CONTRACT entities, the customer generalisation with its discriminator, the pure pricing types and the payment Strategy (BR13, BR14, NFR2).",
+    "caption": "Figure 2.4.2: Baseline entity relationships, pricing domain and payment Strategy",
     "file": "diagrams/class-diagram.svg"
   },
   {
+    "id": "2.4.3",
+    "caption": "Figure 2.4.3: Payment Strategy realisations, customer-method policy and asynchronous VNPay settlement",
+    "file": "diagrams/payment-strategy.svg"
+  },
+  {
     "id": "2.5.1",
-    "caption": "Figure 2.5.1: SaigonBite three-tier architecture, the downward dependency direction, and the position of the pricing engine and the order state machine (source: plan.md, CONTRACT.md).",
+    "caption": "Figure 2.5.1: MVC presentation, business/domain decisions and EF Core data tier",
     "file": "diagrams/architecture.svg"
   },
   {
     "id": "2.6.1",
-    "caption": "Figure 2.6.1: The six screens the prototype must demonstrate, and the four-stage progression from sketch to interactive prototype (FR-R1, FR-R2, FR-A2, FR-D11, FR-P1, FR-F2; NFR3).",
+    "caption": "Figure 2.6.1: Required screens and four-stage UI design progression",
     "file": "diagrams/ui-screen-map.svg"
+  },
+  {
+    "id": "2.6.2",
+    "caption": "Figure 2.6.2: Checkout with itemised BR10 price components and final total",
+    "file": "screens/04-checkout.png"
+  },
+  {
+    "id": "2.6.3",
+    "caption": "Figure 2.6.3: Actor-specific payment choices and COD rule",
+    "file": "screens/05-payment.png"
+  },
+  {
+    "id": "2.6.4",
+    "caption": "Figure 2.6.4: Revenue report visual reference with category and payment summaries",
+    "file": "screens/07-revenue.png"
+  },
+  {
+    "id": "2.6.5",
+    "caption": "Figure 2.6.5: Hub utilization visual reference with per-hub load and preparation metrics",
+    "file": "screens/08-utilization.png"
+  },
+  {
+    "id": "2.6.6",
+    "caption": "Figure 2.6.6: Mobile menu at 390 px",
+    "file": "screens/_mobile-390-menu.png"
+  },
+  {
+    "id": "2.6.7",
+    "caption": "Figure 2.6.7: Order tracking with role controls and status history",
+    "file": "screens/06-track.png"
+  },
+  {
+    "id": "2.6.8",
+    "caption": "Figure 2.6.8: Hub selection and brand browsing",
+    "file": "screens/01-hubs.png"
   }
 ]

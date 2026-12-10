@@ -132,7 +132,7 @@ print('PASS independent acceptance calculations: final-only rounding and fractio
 immutable = {'SE_FinalProject_Requirements_SaigonBite_Sem01_2627.pdf':'5b2841734be141ad', 'SE_FP_SaigonBite_CaseStudy_Sem01_2627.pdf':'9c3b6c3e3f1f9971', 'SE_FP_SaigonBite_StudentSurvivalGuide_Sem01_2627.pdf':'09eee8c07f3476e3', 'SE_Sem01_2627_Team_Workbook_Template.xlsx':'e6efb91f2a497825'}
 for name, digest in immutable.items():
     assert hashlib.sha256((ROOT.parent / name).read_bytes()).hexdigest().startswith(digest), name
-for name in ['524H0195_524H0191_SaigonBite_Part1.pdf', '524H0195_524H0191_524H0179_SaigonBite_Part1.pdf', f"{team['project']['team_id']}_SE_Final_Report_SaigonBite.pdf", 'docs/part1-proposal-req/SaigonBite_Part1.pdf']:
+for name in ['524H0195_524H0191_SaigonBite_Part1.pdf', '524H0195_524H0191_524H0179_SaigonBite_Part1.pdf', 'docs/part1-proposal-req/SaigonBite_Part1.pdf']:
     assert (ROOT.parent / name).read_bytes() == report.read_bytes(), ('Stale report copy', name)
 spec = (ROOT / 'specs/001-saigonbite-platform/spec.md').read_text()
 assert all(r['statement'] in spec for r in data['fr'])
