@@ -32,7 +32,7 @@ public sealed class PaymentStrategyTests
             .ToArray();
 
         Assert.Equal(
-            new[] { PaymentMethod.Momo, PaymentMethod.VnPay, PaymentMethod.CashOnDelivery },
+            new[] { PaymentMethod.Momo, PaymentMethod.VnPay, PaymentMethod.CashOnDelivery, PaymentMethod.ZaloPay },
             methods);
     }
 
@@ -65,6 +65,7 @@ public sealed class PaymentStrategyTests
 
         Assert.DoesNotContain(offered, strategy => strategy.Method == PaymentMethod.Momo);
         Assert.DoesNotContain(offered, strategy => strategy.Method == PaymentMethod.VnPay);
+        Assert.DoesNotContain(offered, strategy => strategy.Method == PaymentMethod.ZaloPay);
     }
 
     [Fact]
@@ -105,6 +106,7 @@ public sealed class PaymentStrategyTests
         Assert.Equal(PaymentMethod.ApplePay, resolver.Resolve(PaymentMethod.ApplePay).Method);
         Assert.Equal(PaymentMethod.PayPal, resolver.Resolve(PaymentMethod.PayPal).Method);
         Assert.Equal(PaymentMethod.CashOnDelivery, resolver.Resolve(PaymentMethod.CashOnDelivery).Method);
+        Assert.Equal(PaymentMethod.ZaloPay, resolver.Resolve(PaymentMethod.ZaloPay).Method);
     }
 
     [Fact]
@@ -117,8 +119,26 @@ public sealed class PaymentStrategyTests
             .Distinct(StringComparer.Ordinal)
             .ToArray();
 
-        Assert.Equal(5, keys.Length);
+        Assert.Equal(6, keys.Length);
         Assert.All(keys, key => Assert.False(string.IsNullOrWhiteSpace(key)));
+    }
+
+    [Fact]
+    public async Task NFR2_CR_zalopay_strategy_is_local_only_and_charges_without_touching_existing_strategies()
+    {
+        var strategy = CreateResolver().Resolve(PaymentMethod.ZaloPay);
+
+        Assert.True(strategy.IsAvailableFor(CustomerType.Local));
+        Assert.False(strategy.IsAvailableFor(CustomerType.Tourist));
+        Assert.Equal("zalopay", strategy.Key);
+
+        var ok = await strategy.ChargeAsync(Request(205_000, PaymentMethod.ZaloPay, CustomerType.Local));
+        Assert.True(ok.Success);
+        Assert.StartsWith("ZALOPAY-MOCK-", ok.GatewayReference!, StringComparison.Ordinal);
+
+        var refused = await strategy.ChargeAsync(Request(205_000, PaymentMethod.ZaloPay, CustomerType.Tourist));
+        Assert.False(refused.Success);
+        Assert.Contains("BR13", refused.Error!, StringComparison.Ordinal);
     }
 
     [Fact]
