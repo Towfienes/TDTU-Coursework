@@ -3,13 +3,12 @@
 // exactly as a marker would exercise them.
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { chromium } from '../../render/node_modules/playwright-core/index.mjs';
+import { launchBrowser } from './browser.mjs';
 
 const BASE = process.env.BASE_URL || 'http://localhost:5080';
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SHOTS = path.join(ROOT, 'docs', 'part3-qa', 'screenshots');
 const EVID = path.join(ROOT, 'docs', 'part3-qa', 'evidence');
-const EXE = '/home/towfienes/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome';
 const PASS = 'Saigon@123';
 
 await fs.mkdir(SHOTS, { recursive: true });
@@ -17,7 +16,7 @@ await fs.mkdir(EVID, { recursive: true });
 const steps = [];
 const record = (n, ok, d = '') => { steps.push({ n, ok, d }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${n}${d ? ' — ' + d : ''}`); };
 
-const browser = await chromium.launch({ executablePath: EXE, args: ['--no-sandbox'] });
+const browser = await launchBrowser();
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 const page = await ctx.newPage();
 const shot = (f) => page.screenshot({ path: path.join(SHOTS, f), fullPage: true }).catch(() => {});
@@ -121,6 +120,20 @@ if (!orderId) {
 const detail = await page.locator('body').innerText();
 record('the placed order shows the status Placed', /placed|đã đặt/i.test(detail),
   detail.replace(/\s+/g, ' ').slice(0, 120));
+
+// Verify customer can edit quantity while Placed (FR-D12, BR17).
+await page.goto(`${BASE}/orders/${orderId}/edit`, { waitUntil: 'domcontentloaded' });
+const editQty = page.locator('input[name^="Lines"][name$=".Quantity"]').first();
+if (await editQty.count()) {
+  await editQty.fill('4');
+  await Promise.all([
+    page.waitForLoadState('domcontentloaded'),
+    page.locator('#main form button[type="submit"]').first().click(),
+  ]);
+}
+const afterEdit = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
+record('FR-D12 customer can edit a Placed order using BR17 snapshot', /updated|re-priced|BR17/i.test(afterEdit),
+  afterEdit.slice(0, 120));
 
 // ---------------------------------------------------------------- 2. kitchen advances the order
 await login('kitchen1');

@@ -8,13 +8,12 @@
 // docs/part3-qa/screenshots/. Exits non-zero if any check fails.
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { chromium } from '../../render/node_modules/playwright-core/index.mjs';
+import { launchBrowser } from './browser.mjs';
 
 const BASE = process.env.BASE_URL || 'http://localhost:5080';
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SHOTS = path.join(ROOT, 'docs', 'part3-qa', 'screenshots');
 const EVID = path.join(ROOT, 'docs', 'part3-qa', 'evidence');
-const EXE = '/home/towfienes/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome';
 
 await fs.mkdir(SHOTS, { recursive: true });
 await fs.mkdir(EVID, { recursive: true });
@@ -25,7 +24,7 @@ const record = (name, ok, detail = '') => {
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? ' — ' + detail : ''}`);
 };
 
-const browser = await chromium.launch({ executablePath: EXE, args: ['--no-sandbox'] });
+const browser = await launchBrowser();
 const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 const page = await context.newPage();
 
@@ -88,16 +87,29 @@ const toggle = page.locator('a[href*="/account/language"]').first();
 record('FR-S1 language toggle present', await toggle.count() > 0,
   await toggle.count() ? (await toggle.innerText()).trim() : 'not found');
 
-// ---- 5. console cleanliness, measured on the landing page only
+// Verify switching to VI updates rendered text and switching back to EN restores it.
+try {
+  await page.locator('a[href*="/account/language"][href*="culture=vi"]').first().click();
+  await page.waitForLoadState('domcontentloaded');
+  const viBody = await page.locator('body').innerText();
+  const viOk = /Thực đơn|Đăng nhập|Bếp trung tâm|Đặt món/i.test(viBody);
+  await page.locator('a[href*="/account/language"][href*="culture=en"]').first().click();
+  await page.waitForLoadState('domcontentloaded');
+  record('FR-S1 language toggle switches EN/VI', viOk, viOk ? 'VI text verified and restored EN' : 'VI translation missing');
+} catch (e) {
+  record('FR-S1 language toggle switches EN/VI', false, String(e).slice(0, 100));
+}
+
+// ---- 5. console cleanliness & /favicon.ico 200
 consoleErrors.length = 0;
-try { await page.goto(BASE + '/', { waitUntil: 'networkidle', timeout: 20000 }); }
-catch { /* unreachable is already recorded above */ }
+try {
+  const favRes = await page.request.get(BASE + '/favicon.ico');
+  record('NFR3 /favicon.ico served cleanly', favRes.status() === 200, `status ${favRes.status()}`);
+  await page.goto(BASE + '/', { waitUntil: 'networkidle', timeout: 20000 });
+} catch { /* unreachable is already recorded above */ }
 const realErrors = consoleErrors.filter((e) => !/favicon\.ico/i.test(e));
 record('NFR3 landing page console is clean', realErrors.length === 0,
   realErrors.slice(0, 2).join(' | '));
-if (consoleErrors.length !== realErrors.length) {
-  record('known gap: no favicon served (404)', false, 'add a favicon to remove this console 404');
-}
 
 // ---- 6. both reports reachable once authenticated is out of scope here
 const summary = {

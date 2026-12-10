@@ -2,20 +2,19 @@
 // Required by the video and demo rubric ("one order for each customer type") and by BR13/BR18.
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { chromium } from '../../render/node_modules/playwright-core/index.mjs';
+import { launchBrowser } from './browser.mjs';
 
 const BASE = process.env.BASE_URL || 'http://localhost:5080';
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SHOTS = path.join(ROOT, 'docs', 'part3-qa', 'screenshots');
 const EVID = path.join(ROOT, 'docs', 'part3-qa', 'evidence');
-const EXE = '/home/towfienes/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome';
 const PASS = 'Saigon@123';
 
 await fs.mkdir(SHOTS, { recursive: true });
 const steps = [];
 const record = (n, ok, d = '') => { steps.push({ n, ok, d }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${n}${d ? ' — ' + d : ''}`); };
 
-const browser = await chromium.launch({ executablePath: EXE, args: ['--no-sandbox'] });
+const browser = await launchBrowser();
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 const page = await ctx.newPage();
 const shot = (f) => page.screenshot({ path: path.join(SHOTS, f), fullPage: true }).catch(() => {});
@@ -62,7 +61,7 @@ const methods = await page.locator('input[name="Method"]').evaluateAll((es) => e
 record('BR13: the tourist is offered Apple Pay, PayPal and cash only',
   methods.includes('ApplePay') && methods.includes('PayPal')
   && methods.includes('CashOnDelivery')
-  && !methods.includes('Momo') && !methods.includes('VnPay'),
+  && !methods.includes('Momo') && !methods.includes('VnPay') && !methods.includes('ZaloPay'),
   methods.join(', '));
 record('BR10: the tourist checkout shows the full breakdown',
   /subtotal|delivery|total/i.test(checkout), checkout.replace(/\s+/g, ' ').slice(0, 100));

@@ -2,20 +2,19 @@
 // Covers the heavy-rain flag end to end (BR5 + BR17 snapshot), voucher creation and brand editing.
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { chromium } from '../../render/node_modules/playwright-core/index.mjs';
+import { launchBrowser } from './browser.mjs';
 
 const BASE = process.env.BASE_URL || 'http://localhost:5080';
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SHOTS = path.join(ROOT, 'docs', 'part3-qa', 'screenshots');
 const EVID = path.join(ROOT, 'docs', 'part3-qa', 'evidence');
-const EXE = '/home/towfienes/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome';
 const PASS = 'Saigon@123';
 
 await fs.mkdir(SHOTS, { recursive: true });
 const steps = [];
 const record = (n, ok, d = '') => { steps.push({ n, ok, d }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${n}${d ? ' — ' + d : ''}`); };
 
-const browser = await chromium.launch({ executablePath: EXE, args: ['--no-sandbox'] });
+const browser = await launchBrowser();
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 const page = await ctx.newPage();
 const shot = (f) => page.screenshot({ path: path.join(SHOTS, f), fullPage: true }).catch(() => {});

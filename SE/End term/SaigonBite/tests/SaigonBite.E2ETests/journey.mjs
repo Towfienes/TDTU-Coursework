@@ -7,13 +7,12 @@
 // docs/part3-qa/evidence/journey-results.json.
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { chromium } from '../../render/node_modules/playwright-core/index.mjs';
+import { launchBrowser } from './browser.mjs';
 
 const BASE = process.env.BASE_URL || 'http://localhost:5080';
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SHOTS = path.join(ROOT, 'docs', 'part3-qa', 'screenshots');
 const EVID = path.join(ROOT, 'docs', 'part3-qa', 'evidence');
-const EXE = '/home/towfienes/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome';
 const PASS = 'Saigon@123';
 
 await fs.mkdir(SHOTS, { recursive: true });
@@ -24,7 +23,7 @@ const record = (name, ok, detail = '') => {
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? ' — ' + detail : ''}`);
 };
 
-const browser = await chromium.launch({ executablePath: EXE, args: ['--no-sandbox'] });
+const browser = await launchBrowser();
 
 async function newSession() {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -104,11 +103,14 @@ if (hubChosen) {
   const breakdown = /subtotal|tạm tính|delivery|giao|total|tổng|voucher/i.test(checkoutBody);
   record('checkout displays a price breakdown', breakdown,
     `status ${checkout.status()}, ${checkoutBody.length} chars`);
-  const payMethods = /momo|vnpay|cash|tiền mặt|cod/i.test(checkoutBody);
+  const payMethods = /momo|vnpay|zalopay|cash|tiền mặt|cod/i.test(checkoutBody);
   const touristMethods = /apple ?pay|paypal/i.test(checkoutBody);
-  record('BR13 local customer sees only local methods', payMethods && !touristMethods,
-    `local=${payMethods} tourist=${touristMethods}`);
+  record('BR13 local customer sees only local methods (incl. ZaloPay CR)', payMethods && /zalopay/i.test(checkoutBody) && !touristMethods,
+    `local=${payMethods} zalopay=${/zalopay/i.test(checkoutBody)} tourist=${touristMethods}`);
   await shot(local.page, 'j06-checkout-breakdown.png');
+
+  const deniedAdmin = await local.page.goto(`${BASE}/admin`, { waitUntil: 'domcontentloaded' });
+  record('NFR4 / FR-S2 customer receives 403 on /admin', deniedAdmin.status() === 403, `status ${deniedAdmin.status()}`);
 }
 
 // ---------------------------------------------------------------- staff, shipper, admin
@@ -132,7 +134,8 @@ for (const [route, file, label] of [
 ]) {
   const res = await admin.page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
   const body = await admin.page.locator('body').innerText().catch(() => '');
-  record(label, res.status() === 200 && body.length > 400, `status ${res.status()}, ${body.length} chars`);
+  const authed = !admin.page.url().includes('/account/login');
+  record(label, authed && res.status() === 200 && body.length > 400, `status ${res.status()}, ${body.length} chars, url=${admin.page.url()}`);
   await shot(admin.page, file);
 }
 
