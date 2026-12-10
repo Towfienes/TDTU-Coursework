@@ -38,6 +38,7 @@ ehthumbs.db
 
 # --- Build byproducts ---
 *.log
+!docs/part3-qa/evidence/*.log
 *.sqlite
 *.sqlite3
 *.db
@@ -66,3 +67,5 @@ App_Data/
 # build scratch directories
 .build/
 .build-*/
+media/raw/
+.npm-cache/

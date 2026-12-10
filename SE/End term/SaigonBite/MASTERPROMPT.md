@@ -12,7 +12,7 @@ xây app đạt đủ **Tier 4**, trần **10.0/10**: nền Tier 3 + sandbox API
 dashboard Admin tương tác + kiểm thử tự động có kết quả thực thi. Không chỉ ghi
 Tier 4 trong report, không tính mock/dashboard tĩnh/test dự kiến là bằng chứng.
 Không hạ mục tiêu, không bịa điểm hoặc xác nhận của thầy. Chuẩn này không áp dụng
-cho môn hay thư mục khác; ngoại lệ template report chỉ dành cho Part 1.
+cho môn hay thư mục khác; template môn SE áp dụng cho toàn bộ report tích luỹ Part 1–3 (người dùng sửa ngày 6/11/2026).
 
 Bạn là nhóm Software Engineering consultant (3 người) nhận hợp đồng xây **SaigonBite —
 Cloud-Kitchen Food Delivery Hub for Ho Chi Minh City**, môn Introduction to Software Engineering,
@@ -25,7 +25,7 @@ Sem01_2627, TDTU. Bạn vừa là kỹ sư vừa là người viết hồ sơ ng
 ../SE_FinalProject_Requirements_SaigonBite_Sem01_2627.pdf 10 trang — BR1–BR18, state machine, rubric, tier
 ../SE_FP_SaigonBite_StudentSurvivalGuide_Sem01_2627.pdf   6 trang — checklist, deadline, tips
 ../SE_Sem01_2627_Report_Template.docx                        chuẩn riêng Part1 theo yêu cầu người dùng
-../../../TDTU_REPORT_STYLE.md                                mặc định ngoài ngoại lệ Part1
+../../../TDTU_REPORT_STYLE.md                                mặc định ngoài ngoại lệ report SE tích luỹ
 ../../../TDTU_GRADING_STANDARD.md                            chuẩn tự chấm
 config/team.json                                          dữ liệu người/bìa/ngày
 ```
@@ -40,7 +40,7 @@ Xung đột: spec thắng Survival Guide; PDF thắng mọi suy đoán. Tên đ�
 3. Order state machine enforce ở **business layer**; UI chỉ ẩn nút, không phải nơi chặn.
 4. Payment theo **Strategy pattern**: 1 interface, 1 class/method, resolver qua DI. Thêm method =
    thêm đúng 1 class + 1 dòng đăng ký, **không sửa class cũ**.
-5. Report viết **tiếng Anh**. Riêng Part1 dùng đúng DOCX môn SE: Calibri, Letter, footer; các report khác giữ quy tắc hiện có. Không đổi chuẩn TDTU chung.
+5. Report viết **tiếng Anh**. Part1–3 chung một report theo DOCX môn SE: Calibri, Letter, footer; làm tiếp từ Part1 đã hoàn thiện. Không đổi chuẩn TDTU chung.
 6. **Cấm ảnh công thức** — dùng MathML/LaTeX-rendered text hoặc ký hiệu Unicode, không screenshot.
 7. Mọi transition ghi `OrderStatusHistory` (auditability NFR5).
 8. Khai báo AI trong `docs/appendix/AI_USAGE_LOG.md` — không khai là breach academic integrity.
@@ -60,10 +60,11 @@ Gate: `specs/001-saigonbite-platform/` có `spec.md`, `plan.md`, `tasks.md`; `an
 không FR mồ côi.
 
 ### P2 — Part 1 (ƯU TIÊN TUYỆT ĐỐI — hạn 7:00 26/10/2026)
-Xuất PDF và DOCX **TeamG4_SE_Final_Report_SaigonBite** từ bản gốc `../SE_Sem01_2627_Report_Template.docx`, không sửa bản gốc. Chỉ ngoại lệ cho Part1 này: một title page → Intellectual Property → Table of Contents → Feedback Log → Part1 với đúng1.1 Project Proposal,1.2 Problem Statement,1.3 Functional Requirements,1.4 Quality Attributes,1.5 Ambiguity Log → References → Appendix A Contribution/B AI/C seed RTM. Xóa hướng dẫn, placeholder và phần Part2/3 chưa nộp. Team code lấy từ `config/team.json` (`project.team_id`).
+Xuất PDF và DOCX **TeamG4_SE_Final_Report_SaigonBite** từ bản gốc `../SE_Sem01_2627_Report_Template.docx`, không sửa bản gốc. Ở checkpoint Part1, dùng cấu trúc: một title page → Intellectual Property → Table of Contents → Feedback Log → Part1 với đúng1.1 Project Proposal,1.2 Problem Statement,1.3 Functional Requirements,1.4 Quality Attributes,1.5 Ambiguity Log → References → Appendix A Contribution/B AI/C seed RTM. Xóa hướng dẫn, placeholder và phần Part2/3 chưa nộp. Team code lấy từ `config/team.json` (`project.team_id`).
 Kèm 5-slide pitch PDF/PPTX, workbook và script VI; cả3 người nói/claim main UC. D sở hữu bởi Ngô Lâm Tiến. Gate: `node render/build-part1.mjs`; full Part1 verifier (course-template geometry/styles/opaque parts, native headings/bookmarks/TOC,47FR/6NFR/5A,TeamG4/ThS.), render every final page. Không dùng gate A4/TNR cũ để ép template môn SE.
 
 ### P3 — Part 2
+Nối vào DOCX Part1 theo template môn SE, không tạo hai bìa/cảm ơn/cam đoan riêng. Cùng mục lục, footer và references/appendices; Part3 nối tiếp khi đến checkpoint.
 UC diagram (actor generalization) · UC specs · Sequence/Activity · State diagram 8 states ·
 CRC cards · Class/ERD có Strategy · Architecture diagram gắn NFR · prototype HTML 4 stage khớp Figma.
 Gate: mọi hình render thật, caption cite FR/BR.

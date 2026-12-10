@@ -7,15 +7,15 @@
     "course_code": "SE",
     "semester": "Sem01_2627",
     "semester_label": "Semester 1, 2026-2027",
-    "class_code": "TBD",
+    "class_code": "N06",
     "tier": "Tier 4",
     "tier_cap": 10.0,
     "tier_floor": 9.5,
     "city_year": "HO CHI MINH CITY, 2026",
-    "report_date": "25/10/2026",
+    "report_date": "09/11/2026",
     "course_cover": "SOFTWARE ENGINEERING",
     "team_id": "TeamG4",
-    "report_version": "v1.0"
+    "report_version": "v1.1"
   },
   "instructor": {
     "title": "",
@@ -76,12 +76,14 @@
   "dates": {
     "part1_due": "2026-10-26T07:00:00+07:00",
     "part1_due_label": "7:00 Mon 26 Oct 2026",
-    "part2_due": "2026-11-09T07:00:00+07:00",
-    "part2_due_label": "7:00 Mon 9 Nov 2026",
+    "part2_due": "2026-11-14",
+    "part2_due_label": "14 Nov 2026 (time not specified in portal notice)",
     "part3_due": "2026-11-30T07:00:00+07:00",
     "part3_due_label": "7:00 Mon 30 Nov 2026",
     "final_due": "2026-12-07T07:00:00+07:00",
-    "final_due_label": "7 Dec 2026"
+    "final_due_label": "7 Dec 2026",
+    "part1_part2_presentation_date": "2026-11-23",
+    "part2_due_source": "eLearning Part 2 submission notice supplied by user on 7 Nov 2026"
   },
   "human_gates": [
     "project.class_code",
