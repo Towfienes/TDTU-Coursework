@@ -10,6 +10,8 @@ import * as fm from './frontmatter.mjs';
 
 const EXTRA_CSS = `
 .toc-entry.lvl3 { font-weight: normal; padding-left: 2.4cm; font-size: 12pt; }
+.toc-entry { line-height: 1.2; margin-bottom: 1pt; font-size: 12pt; }
+.lof-entry { line-height: 1.3; margin-bottom: 2pt; font-size: 12.5pt; }
 .toc-entry.lvl2 .t, .toc-entry.lvl3 .t { white-space: normal; }
 pre { font-family: "Courier New", monospace; font-size: 9pt; line-height: 1.25;
       background: #f6f6f6; border: 0.5pt solid #999; padding: 6pt; margin: 6pt 0;
@@ -30,18 +32,26 @@ const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '');
  * @param {string} opt.outFile       destination PDF
  * @param {string} opt.partLabel     text printed on the covers
  * @param {string[]} [opt.appendix]  extra Markdown files appended as appendices
+ * @param {string[]} [opt.assetDirs] extra image directories (raster screenshots)
  */
-export async function buildReport({ mdPath, diagramsDir, outFile, partLabel, appendix = [] }) {
+export async function buildReport({ mdPath, diagramsDir, outFile, partLabel, appendix = [], assetDirs = [] }) {
   const tmp = await fs.mkdtemp(path.join(path.dirname(outFile), '.build-'));
   const browser = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
 
-  // ---- gather svg images
+  // ---- gather images: SVG diagrams are inlined, raster screenshots become data URIs
   const images = {};
-  try {
-    for (const f of await fs.readdir(diagramsDir)) {
-      if (f.endsWith('.svg')) images[f] = await fs.readFile(path.join(diagramsDir, f), 'utf8');
-    }
-  } catch { /* no diagrams directory */ }
+  for (const dir of [diagramsDir, ...assetDirs]) {
+    try {
+      for (const f of await fs.readdir(dir)) {
+        const full = path.join(dir, f);
+        if (f.endsWith('.svg')) images[f] = await fs.readFile(full, 'utf8');
+        else if (/\.(png|jpe?g)$/i.test(f)) {
+          const mime = f.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg';
+          images[f] = `data:${mime};base64,${(await fs.readFile(full)).toString('base64')}`;
+        }
+      }
+    } catch { /* no such directory */ }
+  }
 
   // ---- body
   let md = await fs.readFile(mdPath, 'utf8');
@@ -75,7 +85,9 @@ export async function buildReport({ mdPath, diagramsDir, outFile, partLabel, app
       + `<span class="dots"></span><span class="pg">${page}</span></div>`;
   };
   const lofEntry = (f) => {
-    const page = locate(f.caption);
+    // A long caption can wrap across a page boundary; the first 60 characters are
+    // enough to identify the page and cannot be split by wrapping in practice.
+    const page = locate(f.caption.slice(0, 60));
     if (page === null) throw new Error(`LOF anchor not found: ${f.caption}`);
     return `<div class="lof-entry"><span class="t">${esc(f.caption)}</span>`
       + `<span class="dots"></span><span class="pg">${page}</span></div>`;

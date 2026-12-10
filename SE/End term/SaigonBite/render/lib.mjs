@@ -55,8 +55,10 @@ td.num, th.num { text-align: right; white-space: nowrap; }
 td.ctr, th.ctr { text-align: center; }
 .figure { text-align: center; margin: 10pt 0 6pt 0; break-inside: avoid; }
 .figure svg { max-width: 100%; height: auto; }
+.figure img { display: block; max-width: 100%; max-height: 200mm; width: auto; height: auto; margin: 0 auto; }
 .caption { font-size: 13pt; text-align: center; margin: 4pt 0 12pt 0;
-           text-indent: 0; break-after: avoid; }
+           text-indent: 0; break-after: avoid; break-before: avoid;
+           break-inside: avoid; page-break-before: avoid; }
 .eq { text-align: center; margin: 8pt 0; text-indent: 0;
       font-style: italic; font-size: 13pt; }
 .ref { font-size: 13pt; text-indent: 0; padding-left: 1.27cm;

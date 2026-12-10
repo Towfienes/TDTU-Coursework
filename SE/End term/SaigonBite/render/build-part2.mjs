@@ -1,22 +1,24 @@
-// Render the Part 2 design document to the TDTU layout.
+// Part 2 extends the retained Part 1 DOCX using the SE course template.
 import path from 'node:path';
+import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { buildReport } from './build-report.mjs';
-
-const HERE = path.dirname(fileURLToPath(import.meta.url));
-const DESIGN = path.resolve(HERE, '..', 'docs', 'part2-design');
-
-const report = await buildReport({
-  mdPath: path.join(DESIGN, 'part2.md'),
-  diagramsDir: path.join(DESIGN, 'diagrams'),
-  outFile: path.join(DESIGN, 'SaigonBite_Part2.pdf'),
-  partLabel: 'Part 2: Software Design, Architecture and UI/UX',
+import { execFileSync } from 'node:child_process';
+import { chromium } from './node_modules/playwright-core/index.mjs';
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.dirname(here);
+const tmp = path.join(here, '.build/part2-course');
+fs.mkdirSync(tmp, {recursive:true});
+const chrome = process.env.CHROME_BIN || '/home/towfienes/.cache/ms-playwright/chromium-1194/chrome-linux/chrome';
+const browser = await chromium.launch({executablePath:chrome,args:['--no-sandbox']});
+try {
+  const page = await browser.newPage({deviceScaleFactor:3});
+  for (const file of fs.readdirSync(path.join(root,'docs/part2-design/diagrams')).filter(f=>f.endsWith('.svg'))) {
+    await page.goto('file://'+path.join(root,'docs/part2-design/diagrams',file));
+    await page.evaluate(()=>document.fonts.ready);
+    await page.locator('svg').screenshot({path:path.join(tmp,file.replace('.svg','.png'))});
+  }
+} finally { await browser.close(); }
+const runtime='/home/towfienes/.cache/codex-runtimes/codex-primary-runtime/dependencies';
+execFileSync(runtime+'/python/bin/python',[path.join(here,'build-course-report.py')],{
+  stdio:'inherit',env:{...process.env,PATH:runtime+'/bin/override:'+process.env.PATH},
 });
-
-console.log(JSON.stringify(report, null, 2));
-if (report.problems.length) {
-  console.error('\nBUILD PROBLEMS:', report.problems.length);
-  process.exitCode = 1;
-} else {
-  console.log('\nOK — layout gates passed');
-}

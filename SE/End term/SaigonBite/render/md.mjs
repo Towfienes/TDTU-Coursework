@@ -85,7 +85,9 @@ export function markdownToHtml(md, { images = {}, figureIndex = [] } = {}) {
       const [, alt, src] = img;
       const key = src.split('/').pop();
       const svg = images[key];
-      if (svg) {
+      if (svg && svg.startsWith('data:')) {
+        out.push(`<div class="figure"><img src="${svg}" alt="${inline(alt)}" style="max-width:100%"/></div>`);
+      } else if (svg) {
         out.push(`<div class="figure">${inlineSvg(svg)}</div>`);
       } else {
         out.push(`<div class="figure"><img src="${src}" alt="${inline(alt)}" style="max-width:100%"/></div>`);
