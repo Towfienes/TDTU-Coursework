@@ -193,10 +193,11 @@ using (var scope = app.Services.CreateScope())
         await db.Database.MigrateAsync();
     }
 
-    if (app.Environment.IsDevelopment())
+    if (app.Environment.IsDevelopment() || useSqlite
+        || string.Equals(Environment.GetEnvironmentVariable("SEED_DEMO"), "1", StringComparison.Ordinal))
     {
         await DbSeeder.SeedAsync(scope.ServiceProvider);
-        logger.LogInformation("Development seed data ensured.");
+        logger.LogInformation("Demo seed data ensured.");
     }
 }
 

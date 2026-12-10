@@ -69,7 +69,7 @@ public interface IOrderService
         int customerId, CustomerType customerType, int hubId, IReadOnlyList<CartLine> lines,
         decimal distanceKm, string? voucherCode, PaymentMethod method,
         string? hotelName, string? roomNumber, string? notes,
-        CancellationToken cancellationToken = default);
+        CancellationToken cancellationToken = default, string? returnUrl = null);
 
     /// <summary>Re-prices and replaces the lines of a Placed order using the stored snapshot (BR17).</summary>
     Task<TransitionOutcome> EditAsync(
@@ -105,7 +105,7 @@ public interface IOrderService
     /// <summary>Retries the payment of a Placed order that has no successful payment yet (FR-P3).</summary>
     Task<TransitionOutcome> PayAsync(
         int orderId, int customerId, CustomerType customerType, PaymentMethod method,
-        CancellationToken cancellationToken = default);
+        CancellationToken cancellationToken = default, string? returnUrl = null);
 
     /// <summary>
     /// FR-B5: other hubs that operate every brand in the basket and are still below the BR8 ceiling, so the
@@ -149,7 +149,7 @@ public sealed class OrderService : IOrderService
         int customerId, CustomerType customerType, int hubId, IReadOnlyList<CartLine> lines,
         decimal distanceKm, string? voucherCode, PaymentMethod method,
         string? hotelName, string? roomNumber, string? notes,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default, string? returnUrl = null)
     {
         var hub = await _db.Hubs.FirstOrDefaultAsync(h => h.Id == hubId, cancellationToken);
         if (hub is null)
@@ -266,7 +266,7 @@ public sealed class OrderService : IOrderService
         await _db.SaveChangesAsync(cancellationToken);
 
         var payment = await ChargeAsync(
-            order, strategy, customerType, cancellationToken);
+            order, strategy, customerType, cancellationToken, returnUrl);
 
         return new PlaceOrderResult(
             true, order.Id, Array.Empty<PriceRejection>(), null,
@@ -311,9 +311,18 @@ public sealed class OrderService : IOrderService
             : await _db.Vouchers.AsNoTracking()
                 .FirstOrDefaultAsync(v => v.Id == order.VoucherId, cancellationToken);
 
+        // Keep the placed prices for lines that survived, use the current menu price for new ones.
+        var resolvedForCompute = resolved.Select(line =>
+        {
+            var placedLine = order.Lines.FirstOrDefault(l => l.MenuItemId == line.MenuItemId);
+            return placedLine is null
+                ? line
+                : line with { ItemName = placedLine.ItemName, UnitPrice = placedLine.UnitPrice };
+        }).ToList();
+
         // BR17: re-price with the STORED snapshot, never with the current clock, load or rain flag.
         var computation = _pricing.Compute(
-            hub, resolved,
+            hub, resolvedForCompute,
             new PriceConditions(order.PlacedAt, order.DistanceKm, order.RainFlag, order.HubLoadPercent, voucher));
         var price = computation.Result;
 
@@ -324,14 +333,19 @@ public sealed class OrderService : IOrderService
                 $"The edited basket is no longer valid ({codes}). Nothing was changed.");
         }
 
-        // Keep the placed prices for lines that survived, use the current menu price for new ones: the
-        // snapshot rule protects the conditions, not a stale price for an item added afterwards.
+        // BR14: editing items upward must not leave a Cash on Delivery order above 1,000,000 VND.
+        if (order.PaymentMethod == PaymentMethod.CashOnDelivery && !PaymentPolicy.IsCashAllowed(price.Total))
+        {
+            return TransitionOutcome.Rejected(
+                "Editing pushed the total above 1,000,000 ₫, which exceeds the Cash on Delivery limit (BR14).");
+        }
+
         foreach (var line in order.Lines)
         {
             line.IsRemoved = true;
         }
 
-        foreach (var line in resolved)
+        foreach (var line in resolvedForCompute)
         {
             var existing = order.Lines.FirstOrDefault(l => l.MenuItemId == line.MenuItemId);
             if (existing is null)
@@ -351,8 +365,6 @@ public sealed class OrderService : IOrderService
             {
                 existing.IsRemoved = false;
                 existing.Quantity = line.Quantity;
-                existing.ItemName = line.ItemName;
-                existing.UnitPrice = line.UnitPrice;
             }
         }
 
@@ -545,7 +557,7 @@ public sealed class OrderService : IOrderService
     /// <inheritdoc />
     public async Task<TransitionOutcome> PayAsync(
         int orderId, int customerId, CustomerType customerType, PaymentMethod method,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default, string? returnUrl = null)
     {
         var order = await _db.Orders.FirstOrDefaultAsync(o => o.Id == orderId, cancellationToken);
         if (order is null || order.CustomerId != customerId)
@@ -580,7 +592,7 @@ public sealed class OrderService : IOrderService
         order.PaymentMethod = method;
         await _db.SaveChangesAsync(cancellationToken);
 
-        var payment = await ChargeAsync(order, strategy, customerType, cancellationToken);
+        var payment = await ChargeAsync(order, strategy, customerType, cancellationToken, returnUrl);
         return payment.Success
             ? TransitionOutcome.Ok("Payment accepted.")
             : TransitionOutcome.Rejected(payment.Error ?? "The payment was refused by the gateway.");
@@ -751,14 +763,16 @@ public sealed class OrderService : IOrderService
     /// </summary>
     private async Task<PaymentResult> ChargeAsync(
         Order order, IPaymentStrategy strategy, CustomerType customerType,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken, string? returnUrl = null)
     {
         var request = new PaymentRequest(
             Guid.Parse($"00000000-0000-0000-0000-{order.Id:D12}"),
             order.Total,
             strategy.Method,
             customerType,
-            ReturnUrl: null);
+            ReturnUrl: string.IsNullOrWhiteSpace(returnUrl)
+                ? "http://localhost:5080/payments/vnpay-return"
+                : returnUrl);
 
         PaymentResult result;
         try
