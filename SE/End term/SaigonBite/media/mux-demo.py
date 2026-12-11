@@ -1,4 +1,4 @@
-"""Mux recorded Playwright WebM video with exact-aligned neural TTS narration into SaigonBite_Demo.mp4."""
+"""Mux recorded Playwright WebM video with exact-aligned narration into SaigonBite_Demo.mp4."""
 import json
 import subprocess
 from pathlib import Path
@@ -20,7 +20,11 @@ mix_labels = []
 
 for idx, beat in enumerate(timeline["timeline"], start=1):
     seg = segments[beat["id"]]
-    inputs.extend(["-i", seg["file"]])
+    audio_path = Path(seg["file"])
+    if not audio_path.is_absolute():
+        audio_path = AUDIO / audio_path
+    assert audio_path.exists(), f"Missing beat audio: {audio_path}"
+    inputs.extend(["-i", str(audio_path)])
     delay = max(0, int(beat["startMs"]))
     filter_parts.append(f"[{idx}:a]adelay={delay}|{delay}[a{idx}]")
     mix_labels.append(f"[a{idx}]")
@@ -34,7 +38,7 @@ cmd = [
     "-map", "0:v:0",
     "-map", "[aout]",
     "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-pix_fmt", "yuv420p",
-    "-c:a", "aac", "-b:a", "192k",
+    "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
     "-movflags", "+faststart",
     str(OUT),
 ]

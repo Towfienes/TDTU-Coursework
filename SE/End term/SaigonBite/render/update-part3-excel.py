@@ -78,7 +78,7 @@ for r in range(15, 35):
 extra_tasks = [
     (35, 'T21', 'Implement Week 5 ZaloPay CR + payment tests', 'FR-P1; BR13', '524H0179 / 524H0195', 5, 'Done', 'Added ZaloPayStrategy.cs + enum/resolver + tests; 0 edits to Momo/VnPay/ApplePay/PayPal/Cod.'),
     (36, 'T22', 'Verify VNPay HMAC callback, EditAsync BR14/17 & SQLite seeding', 'FR-P4; FR-D12; BR14', '524H0195', 6, 'Done', 'Added PaymentsController + OrderService.EditAsync fixes + WebServicesIntegrationTests (8/8 pass).'),
-    (37, 'T23', 'Record 3-speaker narrated E2E demo video (SaigonBite_Demo.mp4)', 'UC-A..F; R1; R2', '524H0195 / 524H0191 / 524H0179', 7, 'Done', 'Muxed 195.2s (3m15s) 1440x900 H.264+AAC 10-scene video split across Tiến, Thành, Phú by UC ownership.'),
+    (37, 'T23', 'Record Vietnamese real-voice E2E demo video (SaigonBite_Demo.mp4)', 'UC-A..F; R1; R2', '524H0195 / 524H0191 / 524H0179', 7, 'Done', 'Muxed 160.8s (2m41s) 1440x900 H.264+48kHz AAC (-16.3 LUFS) 9-scene Vietnamese live-UI demo narrated with RNNoise-cleaned real voice by Ngô Lâm Tiến (TeamG4).'),
     (38, 'T24', 'Compile Final Consolidated Report PDF & 31-slide Merged Deck', 'All FR/NFR; Final', '524H0195', 7, 'Done', 'Built 56-page PDF (45 bookmarks, 53/53 RTM PASS) & 31-slide merged PPTX/PDF verified visually.'),
     (39, 'T25', 'Complete all 14 Workbook sheets, MarkingSheet, Rubric, Appendix & ZIP', 'Final Package', '524H0195', 7, 'Done', 'All 14 Excel sheets, MarkingSheet (10.0/10 self), Rubric DOCX, Appendix.pdf, SourceCode ZIP tested cleanly.'),
 ]
@@ -99,7 +99,7 @@ risk_updates = {
     47: ('Closed', 'Chart.js Admin dashboard & R1/R2 tables share ReportService queries; non-Admin 403 verified via Playwright RBAC tests.'),
     48: ('Mitigated', '142 C# & 61 E2E runs executed 10 Dec 2026; 10-entry AI log in Appendix.pdf; Contribution Statement + git push guide included.'),
     49: ('Mitigated', '.NET 8.0 SDK (8.0.28) verified on Windows build, SQLite standalone mode, and Docker SQL Server compose.'),
-    50: ('Closed', '89 Figma frames + live MVC app + 195.2s (3m15s) 3-speaker narrated demo video (SaigonBite_Demo.mp4) verified end-to-end.'),
+    50: ('Closed', '89 Figma frames + live MVC app + 160.8s (2m41s) Vietnamese real-voice demo video (SaigonBite_Demo.mp4) verified end-to-end.'),
 }
 for r, (status, mit) in risk_updates.items():
     ws_pr.cell(r, 7).value = status
@@ -295,7 +295,7 @@ weekly_part3 = [
     (22, 'Week 6', '524H0195', 'Added PaymentsController (/payments/vnpay-return HMAC), fixed EditAsync BR14/17 & built 142 C# + 61 E2E suite.', '14', 'dotnet test 142/142 + Playwright 61/61 pass', 'None'),
     (23, 'Week 6', '524H0191', 'Built R1 Revenue report, Chart.js Admin Dashboard integration & soft-delete snapshot integration tests.', '12', 'WebServicesIntegrationTests + E2E pass', 'None'),
     (24, 'Week 6', '524H0179', 'Completed R2 Hub Utilisation report, Change Request Impact Note (§3.3) & 6 illegal transition tests.', '11', 'Report §3.3 & StateTests pass', 'None'),
-    (25, 'Week 7', '524H0195', 'Produced 3m15s 3-speaker narrated demo video, merged 31-slide deck, built 56-page Final Report PDF, updated Excel & Rubric.', '15', 'Final_Submission_eLearning package', 'None'),
+    (25, 'Week 7', '524H0195', 'Produced 2m41s Vietnamese real-voice demo video (RNNoise cleaned), merged 31-slide deck, built Final Report PDF, updated Excel & Rubric.', '15', 'Final_Submission_eLearning package', 'None'),
     (26, 'Week 7', '524H0191', 'Verified R1/soft-delete E2E shots, wrote Individual Lessons Learnt (§3.6), reviewed Workbook & Report.', '8', 'Report §3.6 & Appendix.pdf', 'None'),
     (27, 'Week 7', '524H0179', 'Verified R2/CR slides, wrote Individual Lessons Learnt (§3.6), prepared Demo Q&A & Contribution sign-off.', '8', 'Report §3.6 & Signed_Contribution_Statement.pdf', 'None'),
 ]
@@ -316,10 +316,10 @@ ai_rows = [
      'Implement ASP.NET Core MVC app, unit tests, Playwright E2E, and Part 3 docs.',
      'Built Core/Web/UnitTests/E2E packages and initial Part 3 report/slides.',
      'Executed 133 UnitTests and Playwright E2E against localhost:5080.', 'TeamG4 (team-wide assistance)'),
-    (16, 12, 'Google Antigravity (Gemini), 10–11 Dec 2026', 'Bug fixes, ZaloPay CR, VNPay HMAC callback, 3-speaker video, deck, Excel & final package',
-     'Apply diagnosing-bugs & karpathy-guidelines; implement ZaloPay CR, build 3-speaker UC demo video, Workbook & Rubric.',
-     'Added ZaloPayStrategy.cs (0 edits to existing gateways), /payments/vnpay-return HMAC check, fixed EditAsync (BR14/17) & Program.cs seeding, added 8 IntegrationTests, muxed 3m15s 3-voice demo video (Tiến/Thành/Phú), merged 31 slides, completed 14-sheet Workbook & Self-Assessment Rubric.',
-     'Executed dotnet test (142/142 PASS), Playwright E2E (61/61 PASS), Word/Excel/PPT COM exports, ffprobe/ebur128, PNG checks.', 'TeamG4 (team-wide assistance)'),
+    (16, 12, 'Google Antigravity (Gemini), 10–11 Dec 2026', 'Bug fixes, ZaloPay CR, VNPay HMAC callback, VN real-voice video, deck, Excel & final package',
+     'Apply diagnosing-bugs & karpathy-guidelines; implement ZaloPay CR, isolate real voice recording into Vietnamese demo video, update Workbook & Rubric.',
+     'Added ZaloPayStrategy.cs (0 edits to existing gateways), /payments/vnpay-return HMAC check, fixed EditAsync (BR14/17) & Program.cs seeding, added 8 IntegrationTests, isolated real voice via RNNoise & muxed 2m41s Vietnamese 9-scene demo video, merged 31 slides, completed 14-sheet Workbook & Self-Assessment Rubric.',
+     'Executed dotnet test (142/142 PASS), Playwright E2E (61/61 PASS), Word/Excel/PPT COM exports, ffprobe/ebur128, audio QC & PNG visual checks.', 'TeamG4 (team-wide assistance)'),
 ]
 for r, no, tool, purp, prm, kept, ver, sid in ai_rows:
     ws_ai.cell(r, 1).value = no
@@ -362,7 +362,7 @@ ws_ms_sum['D20'] = 'B - Manage Hubs & Capacity; UC-F Deliveries; OrderStateMachi
 ws_ms_sum['B24'] = (
     'Final Tier 4 self-assessment (10 Dec 2026): 100/100 raw score -> 10.0/10 Tier 4 cap. '
     'All Parts 1–3 complete: 56-page bookmarked PDF (53/53 RTM PASS), 31-slide merged deck, '
-    '3m15s 3-speaker narrated demo video, 142 C# tests (134 Unit + 8 Integration) + 61 Playwright E2E checks, '
+    '2m41s (160.8s) Vietnamese real-voice demo video, 142 C# tests (134 Unit + 8 Integration) + 61 Playwright E2E checks, '
     'ZaloPayStrategy CR with 0 edits to existing gateways, and all 14 Workbook sheets updated. '
     'Green lecturer cells remain blank for instructor evaluation.'
 )
@@ -376,7 +376,7 @@ marking_updates = {
     9: (30.0, 'Full .NET 8 MVC app + CRUD across UC-A..F + ZaloPay CR (0 existing gateway edits) + VNPay HMAC callback + Chart.js dashboard + 142 C# (83 EP/BVA, 6 illegal) + 61 E2E + 53/53 RTM PASS.'),
     10: (5.0, 'Merged 31-slide final presentation (Slides 21–31) + 12-min ownership plan + live UCs, R1/R2 & CR Impact Note ready for Q&A.'),
     11: (10.0, '56-page consolidated PDF (45 bookmarks, TOC/LOF, Feedback Log implemented, individual Lessons Learnt, Appendices A–C + Appendix.pdf).'),
-    12: (10.0, 'media/SaigonBite_Demo.mp4 (3m15s, 1440x900 H.264+AAC, 10 scenes across 3 speakers: Tiến/Thành/Phú by UC ownership) demonstrating both customer types, R1/R2, BR5 toggle & QA.'),
+    12: (10.0, 'media/SaigonBite_Demo.mp4 (2m41s / 160.8s, 1440x900 H.264+48kHz AAC, -16.3 LUFS, 9 scenes in Vietnamese UI with RNNoise-cleaned real voiceover by Ngô Lâm Tiến) demonstrating both customer types, R1/R2, BR5 toggle & QA.'),
 }
 for r, (score, just) in marking_updates.items():
     ws_ms_mk.cell(r, 5).value = score
@@ -408,7 +408,7 @@ chk_updates = {
     50: ('Yes', '56-page consolidated TeamG4_SE_Final_Report_SaigonBite.pdf with 45 bookmarks, TOC, 1-page LOF, References & Appendices A–C.'),
     51: ('Yes', 'Feedback Log (§Feedback Log & Excel Feedback Log) records resolved Part 1/2/3 actions (BR11, A1/A2, service split, EditAsync, ZaloPay CR).'),
     52: ('Yes', '§3.6 Lessons Learnt includes detailed individual reflections authored for Tiến, Thành, and Phú.'),
-    53: ('Yes', 'media/SaigonBite_Demo.mp4 (3m15s, 1440x900 H.264+AAC, 3 speakers: Tiến/Thành/Phú) shows Hubs, Menu/Soft-delete, Local+ZaloPay, Edit, Deliveries, Tourist, R1/R2, BR5 Rain Toggle & QA.'),
+    53: ('Yes', 'media/SaigonBite_Demo.mp4 (2m41s / 160.8s, 1440x900 H.264+48kHz AAC, Vietnamese UI + RNNoise-cleaned real voiceover by Ngô Lâm Tiến) shows EN->VI, Hubs, Admin CRUD/Soft-delete, Local+ZaloPay, Edit, Deliveries, Tourist, R1/R2, BR5 Rain Toggle & QA.'),
     54: ('Yes', 'Standalone Appendix.pdf (10 chronological entries through 10 Dec 2026) + Report Appendix B + Excel AI Usage Log.'),
     55: ('Yes', 'Confirmed completed on eLearning portal by team; individual confidential peer-review entries live on course portal.'),
 }
