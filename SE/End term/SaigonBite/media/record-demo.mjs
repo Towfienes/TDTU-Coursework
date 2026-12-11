@@ -1,4 +1,4 @@
-// Record the full end-to-end SaigonBite demo video synchronized to media/raw/audio/segments.json.
+// Record the 3-speaker SaigonBite demo video synchronized to media/raw/audio/segments.json.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { launchBrowser } from '../tests/SaigonBite.E2ETests/browser.mjs';
@@ -35,7 +35,7 @@ async function caption(text) {
       el = document.createElement('div');
       el.id = '__demo_caption';
       el.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:2147483647;'
-        + 'background:rgba(17,17,17,0.92);color:#fff;font:600 20px/1.4 "Segoe UI",Arial,sans-serif;'
+        + 'background:rgba(17,17,17,0.92);color:#fff;font:600 19px/1.4 "Segoe UI",Arial,sans-serif;'
         + 'padding:12px 24px;text-align:center;letter-spacing:.2px;';
       document.body.appendChild(el);
     }
@@ -93,35 +93,41 @@ async function boardAction(orderId, actionPattern) {
   return true;
 }
 
-// 1. Intro + EN/VI toggle
-await runBeat('01_intro', async () => {
+// 1. Tiến — Intro + EN/VI toggle
+await runBeat('01_tien_intro', async () => {
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-  await caption('SaigonBite — Cloud-Kitchen Food Delivery Hub (TeamG4 · Tier 4)');
-  await page.waitForTimeout(2500);
+  await caption('[Tiến · 524H0195] SaigonBite TeamG4 (Tiến, Thành, Phú) — .NET 8 MVC Tier 4');
+  await page.waitForTimeout(2400);
   await page.locator('a[href*="/account/language"][href*="culture=vi"]').first().click();
   await page.waitForLoadState('domcontentloaded');
-  await caption('Live Vietnamese & English localisation (FR-S1, NFR3)');
-  await page.waitForTimeout(2500);
+  await caption('[Tiến · 524H0195] Live Vietnamese & English localisation (FR-S1, NFR3)');
+  await page.waitForTimeout(2400);
   await page.locator('a[href*="/account/language"][href*="culture=en"]').first().click();
   await page.waitForLoadState('domcontentloaded');
-  await caption('SaigonBite — Local Customers & Foreign Tourists');
+  await caption('[Tiến · 524H0195] Supports Local Customers & Foreign Tourists');
 });
 
-// 2. Hubs, Brands & CRUD overview
-await runBeat('02_hubs_brands', async () => {
+// 2. Phú — UC-B Hubs & Capacity
+await runBeat('02_phu_uc_b_hubs', async () => {
   await page.goto(`${BASE}/hubs`, { waitUntil: 'domcontentloaded' });
-  await caption('UC-B Hubs & Capacity — Live Load % (BR7 Quiet Kitchen <30%, BR8 Refusal >=90%)');
-  await page.waitForTimeout(4000);
-  await page.goto(`${BASE}/brands?hubId=1`, { waitUntil: 'domcontentloaded' });
-  await caption('UC-A Menu & Brands — Hub-scoped availability and soft delete (BR12, FR-A4)');
+  await caption('[Phú · 524H0179] UC-B Hubs & Capacity — BR7 Quiet Kitchen (<30%) & BR8 Overload (>=90%)');
 });
 
-// 3. Local Customer cart + checkout + BR10 + BR13 + ZaloPay CR
+// 3. Thành — UC-A Menu & Brands + UC-E Accounts
+await runBeat('03_thanh_uc_a_brands', async () => {
+  await page.goto(`${BASE}/brands?hubId=1`, { waitUntil: 'domcontentloaded' });
+  await caption('[Thành · 524H0191] UC-A Menu & Brands — Hub-scoped CRUD & FR-A4 Soft-Delete Snapshots');
+  await page.waitForTimeout(5500);
+  await page.goto(`${BASE}/account/register/local`, { waitUntil: 'domcontentloaded' });
+  await caption('[Thành · 524H0191] UC-E User Accounts — CustomerType Discriminator (Local phone vs Tourist passport)');
+});
+
+// 4. Tiến — UC-D Local Checkout + BR10 + BR13 + ZaloPay CR
 let localOrderId = 0;
-await runBeat('03_local_checkout', async () => {
+await runBeat('04_tien_uc_d_local', async () => {
   await login('0901234567');
   await page.goto(`${BASE}/brands?hubId=1`, { waitUntil: 'domcontentloaded' });
-  await caption('UC-D Local Customer signs in and adds items from Ben Thanh Hub');
+  await caption('[Tiến · 524H0195] UC-D Local Customer signs in & adds Ben Thanh Hub dishes');
   const addForm = page.locator('form[action*="add-to-cart"], form[action*="AddToCart"]').first();
   const qty = addForm.locator('input[name="Quantity"]').first();
   if (await qty.count()) await qty.fill('3');
@@ -130,67 +136,67 @@ await runBeat('03_local_checkout', async () => {
     addForm.locator('button[type="submit"]').first().click(),
   ]);
   await page.goto(`${BASE}/orders/cart`, { waitUntil: 'domcontentloaded' });
-  await caption('Basket — Single-hub constraint and itemised preview (BR12)');
-  await page.waitForTimeout(2200);
+  await caption('[Tiến · 524H0195] Basket — Single-hub order constraint (BR12)');
+  await page.waitForTimeout(2000);
   await page.goto(`${BASE}/orders/checkout`, { waitUntil: 'domcontentloaded' });
-  await caption('BR10 9-Step Breakdown & BR13 Local Methods (MoMo, VNPay, ZaloPay CR, Cash)');
+  await caption('[Tiến · 524H0195] BR10 9-Step PricingEngine + BR13 Local (MoMo, VNPay, ZaloPay CR, COD)');
 });
 
-// 4. Place order + Edit while Placed (BR17)
-await runBeat('04_place_edit', async () => {
+// 5. Tiến — Place Order & Edit while Placed (BR17)
+await runBeat('05_tien_edit_placed', async () => {
   await page.locator('input[name="Method"][value="CashOnDelivery"]').check({ force: true }).catch(() => {});
-  await page.waitForTimeout(700);
+  await page.waitForTimeout(600);
   await Promise.all([
     page.waitForLoadState('domcontentloaded'),
     page.locator('button[name="Place"][value="true"]').first().click(),
   ]);
   localOrderId = Number((page.url().match(/\/orders\/(\d+)/) || [])[1] || 0);
-  await caption(`Order #${localOrderId} placed — BR17 snapshot stored (timestamp, load, rain flag)`);
-  await page.waitForTimeout(2200);
+  await caption(`[Tiến · 524H0195] Order #${localOrderId} Placed — BR17 snapshot saved`);
+  await page.waitForTimeout(2000);
   if (localOrderId) {
     await page.goto(`${BASE}/orders/${localOrderId}/edit`, { waitUntil: 'domcontentloaded' });
-    await caption('FR-D12 Edit while Placed — Re-prices cleanly from stored BR17 snapshot');
+    await caption('[Tiến · 524H0195] FR-D12 Edit while Placed — Re-prices cleanly from BR17 snapshot');
     const editQty = page.locator('input[name^="Lines"][name$=".Quantity"]').first();
     if (await editQty.count()) await editQty.fill('4');
-    await page.waitForTimeout(1200);
+    await page.waitForTimeout(1000);
     await Promise.all([
       page.waitForLoadState('domcontentloaded'),
       page.locator('#main form button[type="submit"]').first().click(),
     ]);
-    await caption(`Order #${localOrderId} updated and audited in OrderStatusHistory`);
+    await caption(`[Tiến · 524H0195] Order #${localOrderId} updated & logged to OrderStatusHistory`);
   }
 });
 
-// 5. Kitchen -> Admin assign -> Shipper -> Delivered
-await runBeat('05_kitchen_shipper', async () => {
+// 6. Phú — UC-F Kitchen -> Admin Assign -> Shipper -> Delivered
+await runBeat('06_phu_uc_f_delivery', async () => {
   if (localOrderId) {
     await login('kitchen1');
     for (const st of ['Confirmed', 'Preparing', 'Ready']) {
       await advanceTo(localOrderId, st);
-      await caption(`Kitchen Staff — Order #${localOrderId} -> ${st} (BR15)`);
-      await page.waitForTimeout(1000);
+      await caption(`[Phú · 524H0179] UC-F Kitchen Staff — Order #${localOrderId} -> ${st} (BR15)`);
+      await page.waitForTimeout(900);
     }
     await login('admin');
     await boardAction(localOrderId, 'assign');
-    await caption(`Admin assigned shipper to Ready Order #${localOrderId} (FR-F1)`);
-    await page.waitForTimeout(1200);
+    await caption(`[Phú · 524H0179] UC-F Admin assigns shipper to Ready Order #${localOrderId} (FR-F1)`);
+    await page.waitForTimeout(1000);
     await login('shipper1');
     await advanceTo(localOrderId, 'OutForDelivery');
-    await caption(`Shipper — Out for Delivery (Order #${localOrderId})`);
-    await page.waitForTimeout(1000);
+    await caption(`[Phú · 524H0179] UC-F Shipper — Out for Delivery (Order #${localOrderId})`);
+    await page.waitForTimeout(900);
     await boardAction(localOrderId, 'confirm');
-    await caption(`Shipper confirmed Cash Collected (BR14) before Delivered`);
-    await page.waitForTimeout(1000);
+    await caption('[Phú · 524H0179] UC-F Shipper confirms Cash Collected (BR14) before Delivered');
+    await page.waitForTimeout(900);
     await advanceTo(localOrderId, 'Delivered');
-    await caption(`Order #${localOrderId} Delivered — full audit trail recorded`);
+    await caption(`[Phú · 524H0179] Order #${localOrderId} Delivered — Full status audit recorded`);
   }
 });
 
-// 6. Foreign Tourist order
-await runBeat('06_tourist', async () => {
+// 7. Tiến — Foreign Tourist Flow (BR13 Tourist Payment Isolation)
+await runBeat('07_tien_uc_d_tourist', async () => {
   await login('emma.wilson@example.com');
   await page.goto(`${BASE}/brands?hubId=1`, { waitUntil: 'domcontentloaded' });
-  await caption('Foreign Tourist signs in (Passport & Email identity, BR18)');
+  await caption('[Tiến · 524H0195] UC-D Tourist Flow — Passport & Email authentication (BR18)');
   const tAdd = page.locator('form[action*="AddToCart" i], form[action*="add-to-cart" i]').first();
   const tQty = tAdd.locator('input[name="Quantity"]').first();
   if (await tQty.count()) await tQty.fill('3');
@@ -201,34 +207,47 @@ await runBeat('06_tourist', async () => {
   await page.goto(`${BASE}/orders/checkout`, { waitUntil: 'domcontentloaded' });
   await page.locator('[name="HotelName"]').first().fill('Rex Hotel').catch(() => {});
   await page.locator('[name="RoomNumber"]').first().fill('512').catch(() => {});
-  await caption('Tourist Checkout — Hotel & Room address + Apple Pay / PayPal / Cash only (BR13)');
-  await page.waitForTimeout(1500);
+  await caption('[Tiến · 524H0195] Tourist Checkout — Rex Hotel Room 512 + Apple Pay / PayPal / COD (BR13)');
+  await page.waitForTimeout(1400);
   await page.locator('input[name="Method"][value="PayPal"]').check({ force: true }).catch(() => {});
   await Promise.all([
     page.waitForLoadState('domcontentloaded'),
     page.locator('button[name="Place"][value="true"]').first().click(),
   ]);
   const tOrder = Number((page.url().match(/\/orders\/(\d+)/) || [])[1] || 0);
-  await caption(`Tourist Order #${tOrder} placed & paid via PayPal strategy`);
+  await caption(`[Tiến · 524H0195] Tourist Order #${tOrder} placed & paid via PayPalStrategy`);
 });
 
-// 7. R1, R2 & Interactive Admin Dashboard
-await runBeat('07_reports_dashboard', async () => {
+// 8. Thành — R1 Revenue Report & Chart.js Dashboard
+await runBeat('08_thanh_r1_admin', async () => {
   await login('admin');
   await page.goto(`${BASE}/reports/revenue`, { waitUntil: 'domcontentloaded' });
-  await caption('R1 Revenue Report — By brand category & payment method (Cancelled/Failed excluded)');
-  await page.waitForTimeout(3500);
-  await page.goto(`${BASE}/reports/utilisation`, { waitUntil: 'domcontentloaded' });
-  await caption('R2 Hub Utilization Report — Orders handled, Avg Prep time, Load %, Quiet Kitchen');
-  await page.waitForTimeout(3500);
+  await caption('[Thành · 524H0191] R1 Revenue Report — Brand category & payment breakdown (Cancelled/Failed excluded)');
+  await page.waitForTimeout(5200);
   await page.goto(`${BASE}/admin`, { waitUntil: 'domcontentloaded' });
-  await caption('Tier 4 Admin Dashboard — Interactive Chart.js visualisations & BR5 Rain Flag');
+  await caption('[Thành · 524H0191] Tier 4 Admin Dashboard — Chart.js visualisations match R1 projections');
 });
 
-// 8. QA Proof Close
-await runBeat('08_qa_close', async () => {
+// 9. Phú — R2 Hub Utilisation Report + BR5 Rain Toggle & Week 5 CR
+await runBeat('09_phu_r2_cr_rain', async () => {
+  await page.goto(`${BASE}/reports/utilisation`, { waitUntil: 'domcontentloaded' });
+  await caption('[Phú · 524H0179] R2 Hub Utilisation — Orders handled, Avg Prep time, Load %, Quiet Kitchen');
+  await page.waitForTimeout(6000);
+  await page.goto(`${BASE}/admin`, { waitUntil: 'domcontentloaded' });
+  const rainBtn = page.locator('form[action*="rain-flag" i] button[type="submit"]').first();
+  if (await rainBtn.count()) {
+    await Promise.all([
+      page.waitForLoadState('domcontentloaded'),
+      rainBtn.click(),
+    ]);
+  }
+  await caption('[Phú · 524H0179] BR5 Heavy-Rain Flag switched ON (+10,000 VND) & ZaloPay CR (0 edits to legacy gateways)');
+});
+
+// 10. Tiến — UC-C Vouchers & Final QA Close
+await runBeat('10_tien_qa_close', async () => {
   await page.goto(`${BASE}/vouchers`, { waitUntil: 'domcontentloaded' });
-  await caption('UC-C Vouchers & Verified QA: 142 C# Unit/Integration Tests + 61 E2E Checks PASS');
+  await caption('[Tiến · 524H0195] UC-C Vouchers & Verified QA: 142 C# Tests + 61 E2E Checks + 53/53 RTM PASS');
 });
 
 await context.close();

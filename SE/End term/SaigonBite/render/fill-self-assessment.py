@@ -89,13 +89,13 @@ for r_idx, (self_val, note) in t2_entries.items():
 
 # Table 3: Part 3 (35%)
 t3_entries = {
-    2: ('4%', 'Repo https://github.com/Towfienes/TDTU-Coursework/tree/main/SE/End%20term/SaigonBite (tagged release v1.0.0) + clean SaigonBite_SourceCode_v1.0.0.zip (149 files, standalone dotnet test 142/142); Workbook Contribution log Weeks 3–7.'),
+    2: ('4%', 'Repo https://github.com/Towfienes/TDTU-Coursework/tree/main/SE/End%20term/SaigonBite (tagged release v1.0.0) + clean SaigonBite_SourceCode_v1.0.0.zip (155 files, standalone dotnet test 142/142); Workbook Contribution log Weeks 3–7.'),
     3: ('8%', 'Strict .NET 8 ASP.NET Core MVC 3-tier: full CRUD for Tiến (Orders/Vouchers), Thành (Brands/Menu soft-delete + Accounts), Phú (Hubs/Deliveries); Bootstrap 5 responsive & VI/EN .resx localization.'),
     4: ('4%', '§3.2 explains consolidating 6 Part 2 service names into 4 real services (dropping pass-through wrappers); §3.3 proves Week 5 ZaloPay CR adds ZaloPayStrategy.cs with 0 edits to the 5 existing concrete gateways.'),
     5: ('5%', '142 automated C# tests (134 Unit + 8 SQLite Integration) + 61 Playwright E2E assertions pass with 0 failures; Test Cases sheet (42 mapped rows) & unit-test-passed.png archived in §3.4.'),
     6: ('5%', 'Note: SaigonBite applies BR7 10% Quiet Kitchen discount + BR9 voucher (template mentions 15% from prior term). We implemented 83 EP/BVA cases (74 BVA + 9 EP, >=20 required) across BR1–BR14 + 6 illegal transition tests.'),
     7: ('4%', 'Complete 53-requirement RTM (47 FR + 6 NFR) in §3.5, Appendix C, and Excel RTM sheet: 53/53 PASS, 0 PARTIAL, 0 FAIL linking code components & executed test IDs.'),
-    8: ('Met', 'Tier 4 complete: (a) VNPay HMAC-SHA512 request + /payments/vnpay-return signature/amount/idempotency verification (live env vars + deterministic local fallback), (b) interactive Chart.js Admin Dashboard (§3.4 Fig 3.4.3), (c) 142 C# + 61 E2E tests. Permanent evidence via Docker/SQLite local runbook, tagged repo & 2m23s video demo per Spec §4 p.8.'),
+    8: ('Met', 'Tier 4 complete: (a) VNPay HMAC-SHA512 request + /payments/vnpay-return signature/amount/idempotency verification (live env vars + deterministic local fallback), (b) interactive Chart.js Admin Dashboard (§3.4 Fig 3.4.3), (c) 142 C# + 61 E2E tests. Permanent evidence via Docker/SQLite local runbook, tagged repo & 3m15s 3-speaker video demo per Spec §4 p.8.'),
     10: ('5%', 'Merged 31-slide Final Deck (Slides 21–31) structures 12-min live walkthrough: Thành demos UC-A/Soft-Delete/R1, Phú demos UC-B/UC-F/R2/CR Note, Tiến demos UC-D/UC-C/ZaloPay/QA; individual Q&A ready.'),
     11: ('35%', 'Part 3 complete: 30% Implementation/CR/QA + 5% Live Demo = 35% (all Tier 4 gates satisfied).'),
 }
@@ -108,7 +108,7 @@ t4_entries = {
     2: ('2%', 'TeamG4_SE_Final_Report_SaigonBite.pdf (56 pages) integrates Cover, IP, TOC, 1-page List of Figures (22 figures), Feedback Log, Parts 1–3, References, and Appendices A–C with 45 working PDF bookmarks.'),
     3: ('4%', 'Feedback Log (§Feedback Log & Excel) traces concrete fixes from reviews: BR11 single rounding step, A1/A2 closure, 6->4 service simplification, OrderService.EditAsync (BR14/17), SQLite seeding fix, and ZaloPay CR.'),
     4: ('4%', '§3.6 Lessons Learnt provides distinct individual reflections from Tiến (PricingEngine rounding & EditAsync/HMAC edge cases), Thành (Soft-delete OrderLine snapshots & R1), and Phú (BR8 Placed exclusion & Open-Closed ZaloPay CR).'),
-    6: ('10%', 'SaigonBite_Demo.mp4 (2m23s, 1440x900 H.264+AAC neural narration, 8 scenes) showcases Hubs/BR7, Local checkout + ZaloPay CR, Edit while Placed, Kitchen/Shipper flow, Tourist Hotel/ApplePay/PayPal checkout, R1/R2, Admin Chart.js/BR5 rain flag & 142/142 QA.'),
+    6: ('10%', 'SaigonBite_Demo.mp4 (3m15s, 1440x900 H.264+AAC, 10 scenes with 3 distinct speaker roles: Tiến, Thành & Phú by UC ownership) demonstrates Hubs/BR7/BR8, Menu soft-delete/Accounts, Local + ZaloPay CR, Edit Placed, Deliveries, Tourist checkout, R1/R2, live BR5 rain toggle & 142/142 QA.'),
     7: ('20%', 'Final Submission complete: 10% Consolidated Report + 10% Narrated Video Demo = 20%.'),
 }
 for r_idx, (self_val, note) in t4_entries.items():

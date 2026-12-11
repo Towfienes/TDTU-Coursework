@@ -45,4 +45,4 @@ SAIGONBITE — TEAMG4 FINAL SUBMISSION RUNBOOK (Sem01_2627 · Class N06 · Tier 
    5. TeamG4_SE_Self_Assessment_Rubric.docx + .pdf (100% / 10.0 Tier 4 cap self-assessment + MarkingSheet xlsx)
    6. Appendix.pdf                           (Generative AI Usage Log Parts 1-3)
    7. Signed_Contribution_Statement.pdf      (1-page contribution sheet 34%/33%/33% ready for human signatures)
-   8. SaigonBite_Demo.mp4                    (2m23s 1440x900 H.264 + AAC neural-narrated E2E demo video)
+   8. SaigonBite_Demo.mp4                    (3m15s 1440x900 H.264 + AAC 3-speaker demo video: Tien/Thanh/Phu by UC)
