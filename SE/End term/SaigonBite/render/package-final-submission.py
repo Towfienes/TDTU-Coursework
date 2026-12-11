@@ -187,7 +187,7 @@ for src, dst_name in part3_files:
 # 7. Populate Google_Drive_Upload/{Part 1, Part 2, Part 3}/
 if DRIVE_DIR.exists():
     shutil.rmtree(DRIVE_DIR)
-for p in ['Part 1', 'Part 2', 'Part 3']:
+for p in ['Part 1', 'Part 2', 'Part 3', 'Final_Full']:
     (DRIVE_DIR / p).mkdir(parents=True)
 
 for fn in [
@@ -216,7 +216,10 @@ for src, dst in part2_copies:
 for f in PART3_READY.iterdir():
     shutil.copy2(f, DRIVE_DIR / 'Part 3' / f.name)
 
-# Build one ZIP of Google_Drive_Upload (Part 1, Part 2, Part 3) for easy sharing with teammates
+for f in ELEARNING_DIR.iterdir():
+    shutil.copy2(f, DRIVE_DIR / 'Final_Full' / f.name)
+
+# Build one ZIP of Google_Drive_Upload (Part 1, Part 2, Part 3, Final_Full) for easy sharing with teammates
 with ZipFile(DRIVE_ZIP, 'w', ZIP_DEFLATED) as z:
     for p in sorted(DRIVE_DIR.rglob('*')):
         if p.is_file():
